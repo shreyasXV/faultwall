@@ -496,7 +496,7 @@ func TestAuditFixPublicInheritedAndNewRoleControls(t *testing.T) {
 		"-- Still inherited through PUBLIC (affects every role, review with your DBA)",
 		"EXECUTE on public.dblink* (granted to PUBLIC).",
 		"CREATE on schema public: it can create tables and functions there.",
-		"Postgres grants can't express these for fw_agent_support. Each line says what the FaultWall proxy does today and what is planned:",
+		"Postgres grants can't express these for fw_agent_support. Each line says what the FaultWall proxy does about it:",
 		"Writes without a WHERE clause: fw_agent_support can UPDATE or DELETE every row of public.tickets in one statement.",
 		"SELECT * fails for fw_agent_support (permission denied).",
 	} {
@@ -519,12 +519,12 @@ func TestAuditFixPublicInheritedAndNewRoleControls(t *testing.T) {
 	}
 }
 
-// Release copy (CPO 09:14): nothing in this release is described as enforced
-// when it isn't. Each Postgres-can't control carries its availability, and the
-// Agents-page / NOLOGIN path is labeled as planned.
+// Release copy: nothing is described as enforced by Postgres grants when it
+// isn't. Each Postgres-can't control carries its availability, and the
+// Agents-page / NOLOGIN path points at the db_role the proxy switches to.
 func TestAuditAvailabilityLabels(t *testing.T) {
 	rep := sampleAuditReport()
-	want := map[string]string{"no_where": "proxy", "row_cap": "partial", "approval": "planned", "agent_identity": "partial", "query_shape": "proxy"}
+	want := map[string]string{"no_where": "proxy", "row_cap": "partial", "approval": "proxy", "agent_identity": "proxy", "query_shape": "proxy"}
 	got := map[string]string{}
 	for _, f := range rep.Findings {
 		if f.EnforcedBy == "faultwall" {
@@ -543,7 +543,7 @@ func TestAuditAvailabilityLabels(t *testing.T) {
 	if strings.Contains(out, "enforced by Faultwall") || strings.Contains(out, "Still requires Faultwall") {
 		t.Errorf("report still claims Faultwall enforcement:\n%s", out)
 	}
-	for _, w := range []string{"Planned in the FaultWall app, not in this release: writes that pause", "A cap on rows changed is planned, not in this release."} {
+	for _, w := range []string{"an action: hold rule pauses matching writes until a person approves", "max_rows caps the rows one statement returns", "checked with SCRAM-SHA-256", "(db_role)"} {
 		if !strings.Contains(out, w) {
 			t.Errorf("report missing %q", w)
 		}
@@ -554,9 +554,9 @@ func TestAuditAvailabilityLabels(t *testing.T) {
 	}
 	for _, w := range []string{
 		"Available now: for an agent that connects to Postgres directly",
-		"NOLOGIN (below) is for the planned FaultWall app",
-		"That is not in this release.",
-		"Planned FaultWall app, not in this release: let the proxy's login switch to it",
+		"NOLOGIN (below) is for an agent that connects through the FaultWall proxy",
+		"Database role on the Agents page (db_role) and the proxy switches to this role for that agent.",
+		"-- Let the proxy's login switch to it, then set it as the agent's Database role on the",
 	} {
 		if !strings.Contains(fx, w) {
 			t.Errorf("--fix missing %q", w)
@@ -564,5 +564,10 @@ func TestAuditAvailabilityLabels(t *testing.T) {
 	}
 	if strings.Contains(fx, "enforced by Faultwall") {
 		t.Errorf("--fix still claims Faultwall enforcement:\n%s", fx)
+	}
+	for _, bad := range []string{"planned", "not in this release", "prototype", "pilot"} {
+		if strings.Contains(strings.ToLower(out), bad) || strings.Contains(strings.ToLower(fx), bad) {
+			t.Errorf("audit output contains maturity wording %q", bad)
+		}
 	}
 }

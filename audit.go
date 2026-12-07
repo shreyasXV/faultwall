@@ -159,8 +159,8 @@ type AuditFinding struct {
 	Label      string `json:"label"`       // "enforced by Postgres" | "not enforced by audit or Postgres grants"
 	Text       string `json:"text"`
 	// Availability, for findings Postgres can't enforce: what the FaultWall
-	// proxy in this release does about it. "proxy" = available now, "partial",
-	// or "planned" (not in this release).
+	// proxy does about it. "proxy" = the proxy enforces it, "partial" = the
+	// proxy covers part of it.
 	Availability string `json:"availability,omitempty"`
 }
 
@@ -277,8 +277,8 @@ Prints what a Postgres role can do: role attributes, per-table privileges,
 ownership (can DROP), RLS, secret-looking columns, views that read them,
 dangerous functions, server file access and extensions. Each finding says
 "enforced by Postgres" (a native grant can fix it) or "not enforced by audit or
-Postgres grants" (Postgres can't express it), with what the FaultWall proxy can
-do about it today and what is planned.
+Postgres grants" (Postgres can't express it), with what the FaultWall proxy
+does about it.
 
 Uses DATABASE_URL when no URL is given.
 
