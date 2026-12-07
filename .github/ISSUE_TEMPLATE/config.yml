@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/shreyasXV/faultwall/blob/main/SECURITY.md
+    about: Please report security issues privately by email, not as a public issue.
+  - name: Evaluate the FaultWall platform
+    url: https://faultwall.tech
+    about: Control for every API, MCP server and database your agents use.

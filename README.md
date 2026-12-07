@@ -806,6 +806,8 @@ go build -o faultwall ./cmd/faultwall
 go test ./...
 ```
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the repo layout, tests and pull request guidelines, and [CHANGELOG.md](CHANGELOG.md) for release history. Report security issues privately as described in [SECURITY.md](SECURITY.md). More docs: [docs/](docs/README.md).
+
 ---
 
 ## License
