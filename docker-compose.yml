@@ -1,5 +1,3 @@
-version: '3.9'
-
 services:
   postgres:
     image: postgres:16-alpine
@@ -9,7 +7,7 @@ services:
       POSTGRES_PASSWORD: ghostpass
     volumes:
       - pg_data:/var/lib/postgresql/data
-      - ./dev/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./examples/demo/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     ports:
       - "5432:5432"
     command: >
@@ -31,7 +29,7 @@ services:
       POLICY_FILE: /app/policies.yaml
       POLICY_ENFORCEMENT: enforce
     volumes:
-      - ./dev/demo-policies.yaml:/app/policies.yaml:ro
+      - ./examples/demo/demo-policies.yaml:/app/policies.yaml:ro
     depends_on:
       postgres:
         condition: service_healthy
@@ -47,7 +45,7 @@ services:
       POLICY_FILE: /app/policies.yaml
       POLICY_ENFORCEMENT: enforce
     volumes:
-      - ./dev/demo-policies.yaml:/app/policies.yaml:ro
+      - ./examples/demo/demo-policies.yaml:/app/policies.yaml:ro
     depends_on:
       postgres:
         condition: service_healthy

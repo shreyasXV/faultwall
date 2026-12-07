@@ -9,7 +9,7 @@ import psycopg
 E = os.path.dirname(os.path.abspath(__file__))
 SECRET = b"e2e-secret-e2e-secret-e2e-secret-e2e-secret"
 CP = "http://127.0.0.1:18091"
-PGB = "/opt/homebrew/opt/postgresql@16/bin"
+PGB = os.environ.get("PG_BIN", "/usr/lib/postgresql/16/bin")
 UP_PORT, PROXY_PORT, API_PORT = 55999, 15499, 18093
 procs, results = [], []
 

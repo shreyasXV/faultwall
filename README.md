@@ -12,10 +12,11 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/shreyasXV/faultwall/actions/workflows/ci.yml"><img src="https://github.com/shreyasXV/faultwall/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://goreportcard.com/report/github.com/shreyasXV/faultwall"><img src="https://goreportcard.com/badge/github.com/shreyasXV/faultwall" alt="Go Report Card"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/go-1.21+-00ADD8.svg" alt="Go 1.21+">
-  <img src="https://img.shields.io/badge/postgres-14+-336791.svg" alt="PostgreSQL 14+">
+  <img src="https://img.shields.io/badge/go-1.25+-00ADD8.svg" alt="Go 1.25+">
+  <img src="https://img.shields.io/badge/postgres-12+-336791.svg" alt="PostgreSQL 12+">
 </p>
 
 ---
@@ -137,7 +138,7 @@ Read-only, nothing leaves your machine. The session is set to read-only and runs
 **Overhead:** +0.14ms per query / −15% TPS on cloud-latency paths (RDS benchmark).
 **Zero code changes required** in your agent. Stock Postgres driver, standard connection string.
 
-→ [Full compatibility matrix + SCRAM config per provider](docs/compatibility.md) · [Attack suite results](tests/compat/) · [Reproducible test harness](tests/compat/compat_test.sh)
+→ [Full compatibility matrix + SCRAM config per provider](docs/compatibility.md) · [Attack suite results](tests/compat/results/) · [Reproducible test harness](tests/compat/compat_test.sh)
 
 A prompt injection hides a `DROP TABLE` in a customer feedback comment. Your agent blindly executes it. The WAF sees nothing — it's a legitimate connection with valid credentials. The database sees a normal query from an authorized user.
 
@@ -263,7 +264,12 @@ When you're ready to block, write a policy (below) and run in proxy mode.
 
 ```bash
 git clone https://github.com/shreyasXV/faultwall && cd faultwall
-go build -o faultwall .
+go build -o faultwall ./cmd/faultwall
+```
+
+Or install with Go (needs a C compiler, since the SQL parser uses cgo):
+```bash
+go install github.com/shreyasXV/faultwall/cmd/faultwall@latest
 ```
 
 Or use Docker:
@@ -273,7 +279,7 @@ docker pull ghcr.io/shreyasxv/faultwall:latest
 
 ### Step 2: Write your policy
 
-Create `policies.yaml`:
+Create `policies.yaml` (or copy the fuller reference in [examples/policies.yaml](examples/policies.yaml)):
 
 ```yaml
 default_policy: deny
@@ -665,7 +671,7 @@ When enrolled, each statement sends one event:
 
 | Setting | Effect |
 |---------|--------|
-| *(unset)* | **on** when enrolled (`telemetryQueryShapeDefault` in `telemetry_client.go`) |
+| *(unset)* | **on** when enrolled (`telemetryQueryShapeDefault` in `cmd/faultwall/telemetry_client.go`) |
 | `FW_TELEMETRY_QUERY_SHAPE=off` (or `false`/`0`) | never send shapes |
 | `FW_TELEMETRY_QUERY_SHAPE=on` | send shapes |
 | `query_shape = false` in `[control_plane]` | same as off; the env var wins |
@@ -796,9 +802,11 @@ Then set the agent's **Database role** to `fw_ro_support_agent` on the Agents pa
 ```bash
 git clone https://github.com/shreyasXV/faultwall
 cd faultwall
-go build -o faultwall .
+go build -o faultwall ./cmd/faultwall
 go test ./...
 ```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the repo layout, tests and pull request guidelines, and [CHANGELOG.md](CHANGELOG.md) for release history. Report security issues privately as described in [SECURITY.md](SECURITY.md). More docs: [docs/](docs/README.md).
 
 ---
 

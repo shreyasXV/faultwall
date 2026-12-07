@@ -1,19 +1,30 @@
-# Binary
-faultwall
+# Binaries and build output
+/faultwall
+/dist/
 *.exe
+*.test
+*.out
 
-# Build artifacts
+# Test and run output
+*.log
+!tests/compat/results/*.log
+cmd/faultwall/testdata/qwm_eval_results.json
+coverage.txt
 demo-frames/
 tuner_results/
 
-# Config with secrets
+# Local config with secrets
 mcp_config.json
+.env
+.env.*
 
-# OS files
+# Editors and OS files
 .DS_Store
 *.swp
+.idea/
+.vscode/
 
-# Old logo variants in repo root (keep assets/logos/)
+# Stray logo variants in the repo root (canonical files live in assets/logos/)
 /logo*.svg
 /logo*.png
 /icon*.svg
@@ -21,4 +32,8 @@ mcp_config.json
 /banner*.svg
 /wordmark*.svg
 /wordmark*.png
-dev/load_simulator
+
+/examples/load-simulator/load-simulator
+
+# local e2e run logs
+tests/**/last-run*.txt

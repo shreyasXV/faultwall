@@ -54,10 +54,10 @@ func (f *FakeProvider) Reason(_ context.Context, p Prompt) (Response, error) {
 func (f *FakeProvider) buildDefaultResponse(p Prompt) string {
 	// Parse the agent_id from the prompt JSON so the response is consistent.
 	var input struct {
-		AgentID       string              `json:"agent_id"`
-		WindowStart   time.Time           `json:"window_start"`
-		WindowEnd     time.Time           `json:"window_end"`
-		PendingReview []fingerprintEntry  `json:"pending_review"`
+		AgentID       string             `json:"agent_id"`
+		WindowStart   time.Time          `json:"window_start"`
+		WindowEnd     time.Time          `json:"window_end"`
+		PendingReview []fingerprintEntry `json:"pending_review"`
 	}
 	_ = json.Unmarshal([]byte(p.User), &input)
 	agentID := input.AgentID
@@ -80,11 +80,11 @@ func (f *FakeProvider) buildDefaultResponse(p Prompt) string {
 	}
 
 	prop := map[string]any{
-		"schema":      ProposalSchema,
-		"agent_id":    agentID,
+		"schema":       ProposalSchema,
+		"agent_id":     agentID,
 		"window_start": wStart.Format(time.RFC3339),
 		"window_end":   wEnd.Format(time.RFC3339),
-		"summary":     fmt.Sprintf("Fake APA analysis for agent %s. All %d pending fingerprints reviewed. No anomalies detected by fake provider.", agentID, len(fps)),
+		"summary":      fmt.Sprintf("Fake APA analysis for agent %s. All %d pending fingerprints reviewed. No anomalies detected by fake provider.", agentID, len(fps)),
 		"clusters": []map[string]any{
 			{
 				"label":          "Pending fingerprints",

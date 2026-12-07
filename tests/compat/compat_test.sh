@@ -13,7 +13,7 @@ USER="${5}"
 PASS="${6}"
 EXTRA="${7:-}"
 
-PSQL=/opt/homebrew/opt/postgresql@16/bin/psql
+PSQL=${PSQL:-psql}
 OUT=/tmp/compat-${TARGET}.log
 echo "==== FaultWall Compatibility: $TARGET ====" > $OUT
 echo "Target: $HOST:$PORT / $DB as $USER" >> $OUT

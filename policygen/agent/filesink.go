@@ -14,7 +14,7 @@ import (
 // FileProposal is the on-disk record for one file-drop APA proposal. It carries
 // ONLY human-review artifacts (a diff + the full proposed policy YAML) plus
 // metadata — never observations, query text, or row content. This is the
-// self-host, no-git review path (Soumya request): APA writes an apply-ready
+// self-host, no-git review path: APA writes an apply-ready
 // YAML you can download and diff, instead of opening a PR.
 type FileProposal struct {
 	ID         string    `json:"id"`

@@ -77,7 +77,7 @@ Policy enforcement works end to end through the pooler, and agent identity (`PGA
 
 Two operational notes:
 
-- **Use long-lived connections.** Most agent frameworks hold one persistent connection per session, which works reliably. Workloads that open and close a new connection for every query can intermittently hit a Supavisor authentication error on rapid reconnect. Connection pooling on FaultWall's upstream side is on the roadmap to remove this entirely.
+- **Use long-lived connections.** Most agent frameworks hold one persistent connection per session, which works reliably. Workloads that open and close a new connection for every query can intermittently hit a Supavisor authentication error on rapid reconnect.
 - **The direct endpoint is IPv6-only** on Supabase free-tier projects. Use the pooler endpoint (IPv4-compatible), add the paid IPv4 add-on, or run FaultWall on an IPv6-reachable host.
 
 ## Reproducing these results
@@ -87,4 +87,4 @@ Test artifacts are checked into `tests/compat/`:
 - `compat_test.sh`, `attack_suite.sh` — connectivity and attack harnesses
 - `seed.sql` — test schema and data
 - `policies.yaml` — test policy
-- `compat-*.log`, `attack-*.log` — raw run output
+- [`results/`](../tests/compat/results/) — raw run output (`compat-*.log`, `attack-*.log`, `supa-evidence.txt`)

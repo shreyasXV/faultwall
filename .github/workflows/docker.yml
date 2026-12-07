@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Multi-arch image (Apple Silicon and Graviton staging hosts need arm64).
+      # Multi-arch image: amd64 plus arm64 for Apple Silicon and Graviton hosts.
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
 

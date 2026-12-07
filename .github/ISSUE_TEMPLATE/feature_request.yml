@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest a new policy control, integration or improvement.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The agent workflow and the control you need. What should FaultWall see, block or hold for approval?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like FaultWall to do?
+      description: Describe the behaviour, and a policy snippet if you have one in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What do you do today?
+      description: Workarounds or other tools you've tried.
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else?
+      description: Postgres provider, client drivers, scale, links.
