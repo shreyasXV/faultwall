@@ -88,15 +88,16 @@ func addFinding(rep *AuditReport, id string, faultwall bool, text string) {
 	rep.Findings = append(rep.Findings, f)
 }
 
-// auditControlStatus says what the FaultWall proxy in THIS release does about
-// each control Postgres can't express. Keep it true for the shipped binary:
-// "proxy" only for things policy.go/proxy.go enforce today.
+// auditControlStatus says what the FaultWall proxy does about each control
+// Postgres can't express. Keep it true for the shipped binary: "proxy" only for
+// things the proxy enforces (policy.go, proxy.go, hold*.go, agent_keys.go,
+// role_pin.go), "partial" where it covers only part of the control.
 var auditControlStatus = map[string]struct{ level, text string }{
-	"no_where":       {"proxy", "FaultWall proxy today, in enforce mode: the standard and strict profiles block UPDATE and DELETE without a WHERE."},
-	"row_cap":        {"partial", "FaultWall proxy today: max_rows limits the rows one statement returns. A cap on rows changed is planned, not in this release."},
-	"approval":       {"planned", "Planned in the FaultWall app, not in this release: writes that pause until a person approves."},
-	"agent_identity": {"partial", "FaultWall proxy today: each agent is named by application_name, with an optional per-agent auth_token. Per-agent keys are planned in the FaultWall app."},
-	"query_shape":    {"proxy", "FaultWall proxy today, in enforce mode: block by operation, table, column and function per agent."},
+	"no_where":       {"proxy", "FaultWall proxy, in enforce mode: the standard and strict profiles block UPDATE and DELETE without a WHERE."},
+	"row_cap":        {"partial", "FaultWall proxy, in enforce mode: max_rows caps the rows one statement returns, and an action: hold rule pauses UPDATE and DELETE on the tables you name until a person approves."},
+	"approval":       {"proxy", "FaultWall proxy, in enforce mode: an action: hold rule pauses matching writes until a person approves or denies them from the dashboard, Slack or the local API. No decision in time means deny."},
+	"agent_identity": {"proxy", "FaultWall proxy: each agent signs in with its own key, checked with SCRAM-SHA-256 as its Postgres password or carried in application_name, and can run as its own database role (db_role)."},
+	"query_shape":    {"proxy", "FaultWall proxy, in enforce mode: block by operation, table, column and function per agent."},
 }
 
 // buildAuditFindings fills rep.Findings from the collected data. Postgres
@@ -317,7 +318,7 @@ func renderAuditText(rep *AuditReport, all bool) string {
 	}
 	b.WriteString("  Run faultwall audit --fix for SQL that creates a narrower role for one agent.\n\n")
 
-	b.WriteString("Not enforced by audit or Postgres grants (what the FaultWall proxy does today, and what is planned)\n")
+	b.WriteString("Not enforced by audit or Postgres grants (what the FaultWall proxy does about each)\n")
 	for _, f := range rep.Findings {
 		if f.EnforcedBy == "faultwall" {
 			b.WriteString("  - " + f.Text + "\n")

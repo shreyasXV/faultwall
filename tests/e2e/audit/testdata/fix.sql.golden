@@ -10,12 +10,12 @@ BEGIN;
 -- 1. The role.
 --    Available now: for an agent that connects to Postgres directly, use this line in place of the next one:
 --    CREATE ROLE fw_agent_support_bot LOGIN PASSWORD 'choose-a-long-random-password';
---    NOLOGIN (below) is for the planned FaultWall app, where the proxy switches to this role for one agent
---    (Database role on the Agents page). That is not in this release.
+--    NOLOGIN (below) is for an agent that connects through the FaultWall proxy: set it as the agent's
+--    Database role on the Agents page (db_role) and the proxy switches to this role for that agent.
 CREATE ROLE fw_agent_support_bot NOLOGIN;
 
--- Planned FaultWall app, not in this release: let the proxy's login switch to it, then set the
--- agent's Database role on the Agents page (or rerun with --proxy-role NAME):
+-- Let the proxy's login switch to it, then set it as the agent's Database role on the
+-- Agents page (or rerun with --proxy-role NAME):
 --    GRANT fw_agent_support_bot TO faultwall_proxy;
 
 -- 2. Schema access.
@@ -49,11 +49,11 @@ COMMIT;
 --   - EXECUTE on public.dblink* (granted to PUBLIC).
 
 -- Not enforced by audit or this generated role
--- Postgres grants can't express these for fw_agent_support_bot. Each line says what the FaultWall proxy does today and what is planned:
---   - Writes without a WHERE clause: fw_agent_support_bot can UPDATE or DELETE every row of public.tickets in one statement. A grant can't require a WHERE. FaultWall proxy today, in enforce mode: the standard and strict profiles block UPDATE and DELETE without a WHERE.
---   - Row-count caps: nothing stops one UPDATE or DELETE from fw_agent_support_bot touching every row of public.tickets. FaultWall proxy today: max_rows limits the rows one statement returns. A cap on rows changed is planned, not in this release.
---   - Approval before a write: Postgres can't pause fw_agent_support_bot's writes to public.tickets until a person approves them. Planned in the FaultWall app, not in this release: writes that pause until a person approves.
---   - Per-agent identity: if more than one agent uses fw_agent_support_bot, Postgres sees them as the same role. FaultWall proxy today: each agent is named by application_name, with an optional per-agent auth_token. Per-agent keys are planned in the FaultWall app.
---   - Query-shape rules: Postgres can't refuse a statement by its shape (a SELECT with no LIMIT, a bulk export, a query that joins every table). FaultWall proxy today, in enforce mode: block by operation, table, column and function per agent.
+-- Postgres grants can't express these for fw_agent_support_bot. Each line says what the FaultWall proxy does about it:
+--   - Writes without a WHERE clause: fw_agent_support_bot can UPDATE or DELETE every row of public.tickets in one statement. A grant can't require a WHERE. FaultWall proxy, in enforce mode: the standard and strict profiles block UPDATE and DELETE without a WHERE.
+--   - Row-count caps: nothing stops one UPDATE or DELETE from fw_agent_support_bot touching every row of public.tickets. FaultWall proxy, in enforce mode: max_rows caps the rows one statement returns, and an action: hold rule pauses UPDATE and DELETE on the tables you name until a person approves.
+--   - Approval before a write: Postgres can't pause fw_agent_support_bot's writes to public.tickets until a person approves them. FaultWall proxy, in enforce mode: an action: hold rule pauses matching writes until a person approves or denies them from the dashboard, Slack or the local API. No decision in time means deny.
+--   - Per-agent identity: if more than one agent uses fw_agent_support_bot, Postgres sees them as the same role. FaultWall proxy: each agent signs in with its own key, checked with SCRAM-SHA-256 as its Postgres password or carried in application_name, and can run as its own database role (db_role).
+--   - Query-shape rules: Postgres can't refuse a statement by its shape (a SELECT with no LIMIT, a bulk export, a query that joins every table). FaultWall proxy, in enforce mode: block by operation, table, column and function per agent.
 --
 -- Want this for your agent's real traffic? Free 48h read: https://faultwall.com

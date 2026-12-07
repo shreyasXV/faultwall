@@ -110,10 +110,10 @@ Fixable with Postgres grants (enforced by Postgres)
   - Can read 1 view that reads secret-looking columns: public.user_logins (reads public.users.password_hash).
   ...
 
-Enforced by the FaultWall proxy (Postgres grants can't express these)
-  - Writes without a WHERE clause: app_user can UPDATE or DELETE every row of 42 tables in one statement. A grant can't require a WHERE. The standard and strict profiles block UPDATE and DELETE without a WHERE.
-  - Row-count caps: max_rows limits the rows one statement returns.
-  - Approval before a write: action: hold pauses the write until a person approves it.
+Not enforced by audit or Postgres grants (what the FaultWall proxy does about each)
+  - Writes without a WHERE clause: app_user can UPDATE or DELETE every row of 42 tables in one statement. A grant can't require a WHERE. FaultWall proxy, in enforce mode: the standard and strict profiles block UPDATE and DELETE without a WHERE.
+  - Row-count caps: Postgres has no per-statement limit on rows read or changed. FaultWall proxy, in enforce mode: max_rows caps the rows one statement returns, and an action: hold rule pauses UPDATE and DELETE on the tables you name until a person approves.
+  - Approval before a write: Postgres can't pause a statement until a person approves it. FaultWall proxy, in enforce mode: an action: hold rule pauses matching writes until a person approves or denies them from the dashboard, Slack or the local API. No decision in time means deny.
 ```
 
 `faultwall audit --fix` prints SQL for a new per-agent role (`fw_agent_<name>`) that keeps the reads, leaves out secret columns with column-level grants, and has no writes unless you pass `--writes orders,tickets`. It only prints the SQL. It never runs it, and it never REVOKEs or ALTERs your existing users, so your app keeps working. It also lists what the new role still gets through PUBLIC (for example `dblink` or CREATE on schema `public`) so you can review those with your DBA. `--role NAME` checks another role, `--json` gives machine-readable output.

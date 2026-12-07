@@ -453,7 +453,7 @@ func (d *Detector) detectDatabasePerTenant() (bool, error) {
 	d.Tenants = databases
 	d.DetectionNotes = append(d.DetectionNotes,
 		fmt.Sprintf("found %d user databases suggesting database-per-tenant pattern", len(databases)),
-		"note: cross-database per-tenant collection is planned; currently monitoring connected database only",
+		"note: per-tenant collection covers the connected database",
 	)
 	return true, nil
 }

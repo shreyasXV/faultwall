@@ -265,16 +265,16 @@ func buildAuditFix(rep *AuditReport, o *auditOptions) (string, error) {
 	b.WriteString("-- 1. The role.\n")
 	b.WriteString("--    Available now: for an agent that connects to Postgres directly, use this line in place of the next one:\n")
 	fmt.Fprintf(&b, "--    CREATE ROLE %s LOGIN PASSWORD 'choose-a-long-random-password';\n", qr)
-	b.WriteString("--    NOLOGIN (below) is for the planned FaultWall app, where the proxy switches to this role for one agent\n")
-	b.WriteString("--    (Database role on the Agents page). That is not in this release.\n")
+	b.WriteString("--    NOLOGIN (below) is for an agent that connects through the FaultWall proxy: set it as the agent's\n")
+	b.WriteString("--    Database role on the Agents page (db_role) and the proxy switches to this role for that agent.\n")
 	fmt.Fprintf(&b, "CREATE ROLE %s NOLOGIN;\n\n", qr)
 
 	if o.ProxyRole != "" {
-		b.WriteString("-- Let the proxy's login switch to the new role (used by the planned FaultWall app).\n")
+		b.WriteString("-- Let the proxy's login switch to the new role (used by the agent's Database role on the Agents page).\n")
 		fmt.Fprintf(&b, "GRANT %s TO %s;\n\n", qr, auditQuoteIdent(o.ProxyRole))
 	} else {
-		b.WriteString("-- Planned FaultWall app, not in this release: let the proxy's login switch to it, then set the\n")
-		b.WriteString("-- agent's Database role on the Agents page (or rerun with --proxy-role NAME):\n")
+		b.WriteString("-- Let the proxy's login switch to it, then set it as the agent's Database role on the\n")
+		b.WriteString("-- Agents page (or rerun with --proxy-role NAME):\n")
 		fmt.Fprintf(&b, "--    GRANT %s TO faultwall_proxy;\n\n", qr)
 	}
 
@@ -342,7 +342,7 @@ func buildAuditFix(rep *AuditReport, o *auditOptions) (string, error) {
 	}
 
 	b.WriteString("-- Not enforced by audit or this generated role\n")
-	fmt.Fprintf(&b, "-- Postgres grants can't express these for %s. Each line says what the FaultWall proxy does today and what is planned:\n", role)
+	fmt.Fprintf(&b, "-- Postgres grants can't express these for %s. Each line says what the FaultWall proxy does about it:\n", role)
 	for _, c := range auditFixFaultwallControls(role, writeTablesList(writes, rels)) {
 		b.WriteString("--   - " + auditSanitizeFixComment(c) + "\n")
 	}

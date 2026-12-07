@@ -1,5 +1,5 @@
-faultwall audit e2e  2026-10-04T09:39:32Z  postgres=127.0.0.1:5544
-git 9cba4d4
+faultwall audit e2e  2026-12-07T07:23:52Z  postgres=127.0.0.1:5544
+git d414c4b
 == build
 server: PostgreSQL 16.13 (Homebrew) on aarch64-apple-darwin25.2.0, compiled by Apple clang version 17.0.0 (clang-1700.6.3.2), 64-bit
 == fixture
@@ -8,7 +8,7 @@ tables in fixture: 43
 PASS  sandbox blocks outbound network (curl to example.com refused)
 == read-only: schema + grants snapshot before
 == faultwall audit (as fwa_app_user, network off, HTTP proxy vars pointed at a dead port)
-PASS  audit exits 0 with network off + proxy vars set (rc=0, 0.49s)
+PASS  audit exits 0 with network off + proxy vars set (rc=0, 0.50s)
 ----- output -----
 faultwall audit: role fwa_app_user on database fwa_scratch at 127.0.0.1:5544 (PostgreSQL 16.13 (Homebrew))
 Read-only: nothing was changed. No network calls besides this database connection.
@@ -33,12 +33,12 @@ Fixable with Postgres grants (enforced by Postgres)
   - Can CREATE objects (tables, functions) in schema public.
   Run faultwall audit --fix for SQL that creates a narrower role for one agent.
 
-Not enforced by audit or Postgres grants (what the FaultWall proxy does today, and what is planned)
-  - Writes without a WHERE clause: fwa_app_user can UPDATE or DELETE every row of 42 tables in one statement. A grant can't require a WHERE. FaultWall proxy today, in enforce mode: the standard and strict profiles block UPDATE and DELETE without a WHERE.
-  - Row-count caps: Postgres has no per-statement limit on rows read or changed. FaultWall proxy today: max_rows limits the rows one statement returns. A cap on rows changed is planned, not in this release.
-  - Approval before a write: Postgres can't pause a statement until a person approves it. Planned in the FaultWall app, not in this release: writes that pause until a person approves.
-  - Per-agent identity on a shared login: every agent that connects as fwa_app_user looks the same to Postgres. FaultWall proxy today: each agent is named by application_name, with an optional per-agent auth_token. Per-agent keys are planned in the FaultWall app.
-  - Query-shape rules: Postgres can't refuse a statement by its shape (a SELECT with no LIMIT, a bulk export, a query that joins every table). It also can't tell a sensitive read through a view or function from a plain one. FaultWall proxy today, in enforce mode: block by operation, table, column and function per agent.
+Not enforced by audit or Postgres grants (what the FaultWall proxy does about each)
+  - Writes without a WHERE clause: fwa_app_user can UPDATE or DELETE every row of 42 tables in one statement. A grant can't require a WHERE. FaultWall proxy, in enforce mode: the standard and strict profiles block UPDATE and DELETE without a WHERE.
+  - Row-count caps: Postgres has no per-statement limit on rows read or changed. FaultWall proxy, in enforce mode: max_rows caps the rows one statement returns, and an action: hold rule pauses UPDATE and DELETE on the tables you name until a person approves.
+  - Approval before a write: Postgres can't pause a statement until a person approves it. FaultWall proxy, in enforce mode: an action: hold rule pauses matching writes until a person approves or denies them from the dashboard, Slack or the local API. No decision in time means deny.
+  - Per-agent identity on a shared login: every agent that connects as fwa_app_user looks the same to Postgres. FaultWall proxy: each agent signs in with its own key, checked with SCRAM-SHA-256 as its Postgres password or carried in application_name, and can run as its own database role (db_role).
+  - Query-shape rules: Postgres can't refuse a statement by its shape (a SELECT with no LIMIT, a bulk export, a query that joins every table). It also can't tell a sensitive read through a view or function from a plain one. FaultWall proxy, in enforce mode: block by operation, table, column and function per agent.
 
 Role
   member of: fwa_readers
@@ -97,7 +97,8 @@ PASS  dblink extension reported
 PASS  label: enforced by Postgres
 PASS  label: not enforced by audit or Postgres grants
 PASS  no claim of Faultwall enforcement in report
-PASS  approval marked planned
+PASS  approval points at action: hold
+PASS  no maturity wording in report
 PASS  Faultwall control listed: Writes without a WHERE clause
 PASS  Faultwall control listed: Row-count caps
 PASS  Faultwall control listed: Approval before a write
@@ -131,12 +132,12 @@ BEGIN;
 -- 1. The role.
 --    Available now: for an agent that connects to Postgres directly, use this line in place of the next one:
 --    CREATE ROLE fw_agent_e2e LOGIN PASSWORD 'choose-a-long-random-password';
---    NOLOGIN (below) is for the planned FaultWall app, where the proxy switches to this role for one agent
---    (Database role on the Agents page). That is not in this release.
+--    NOLOGIN (below) is for an agent that connects through the FaultWall proxy: set it as the agent's
+--    Database role on the Agents page (db_role) and the proxy switches to this role for that agent.
 CREATE ROLE fw_agent_e2e NOLOGIN;
 
--- Planned FaultWall app, not in this release: let the proxy's login switch to it, then set the
--- agent's Database role on the Agents page (or rerun with --proxy-role NAME):
+-- Let the proxy's login switch to it, then set it as the agent's Database role on the
+-- Agents page (or rerun with --proxy-role NAME):
 --    GRANT fw_agent_e2e TO faultwall_proxy;
 
 -- 2. Schema access.
@@ -207,17 +208,18 @@ COMMIT;
 --   - EXECUTE on public.dblink* (granted to PUBLIC).
 
 -- Not enforced by audit or this generated role
--- Postgres grants can't express these for fw_agent_e2e. Each line says what the FaultWall proxy does today and what is planned:
---   - Row-count caps: Postgres can't limit how many rows one SELECT by fw_agent_e2e returns (a full export of every readable table is allowed). FaultWall proxy today: max_rows limits the rows one statement returns. A cap on rows changed is planned, not in this release.
---   - Approval before a write: if you later grant writes, Postgres can't pause them until a person approves. Planned in the FaultWall app, not in this release: writes that pause until a person approves.
---   - Per-agent identity: if more than one agent uses fw_agent_e2e, Postgres sees them as the same role. FaultWall proxy today: each agent is named by application_name, with an optional per-agent auth_token. Per-agent keys are planned in the FaultWall app.
---   - Query-shape rules: Postgres can't refuse a statement by its shape (a SELECT with no LIMIT, a bulk export, a query that joins every table). FaultWall proxy today, in enforce mode: block by operation, table, column and function per agent.
+-- Postgres grants can't express these for fw_agent_e2e. Each line says what the FaultWall proxy does about it:
+--   - Row-count caps: Postgres can't limit how many rows one SELECT by fw_agent_e2e returns (a full export of every readable table is allowed). FaultWall proxy, in enforce mode: max_rows caps the rows one statement returns, and an action: hold rule pauses UPDATE and DELETE on the tables you name until a person approves.
+--   - Approval before a write: if you later grant writes, Postgres can't pause them until a person approves. FaultWall proxy, in enforce mode: an action: hold rule pauses matching writes until a person approves or denies them from the dashboard, Slack or the local API. No decision in time means deny.
+--   - Per-agent identity: if more than one agent uses fw_agent_e2e, Postgres sees them as the same role. FaultWall proxy: each agent signs in with its own key, checked with SCRAM-SHA-256 as its Postgres password or carried in application_name, and can run as its own database role (db_role).
+--   - Query-shape rules: Postgres can't refuse a statement by its shape (a SELECT with no LIMIT, a bulk export, a query that joins every table). FaultWall proxy, in enforce mode: block by operation, table, column and function per agent.
 --
 -- Want this for your agent's real traffic? Free 48h read: https://faultwall.com
 -------------------
 PASS  --fix has the Rev 4 header
 PASS  --fix has the 'Not enforced by audit or this generated role' section
-PASS  --fix labels the Agents-page path as planned
+PASS  --fix describes the Agents-page db_role path
+PASS  --fix: no maturity wording
 PASS  --fix keeps the direct-Postgres alternative
 PASS  --fix: NOLOGIN role
 PASS  --fix: column grant leaves out password_hash
@@ -255,7 +257,7 @@ PASS  --writes role still can't DELETE on orders
 PASS  proxy login can switch to the --writes role
 PASS  the shared app user still works after --fix (nothing revoked)
 == 500-table scale
-generated 500 tables + 20 views in 1.56s
+generated 500 tables + 20 views in 4.21s
 faultwall audit: role fwa_big on database fwa_scratch500 at 127.0.0.1:5544 (PostgreSQL 16.13 (Homebrew))
 Read-only: nothing was changed. No network calls besides this database connection.
 
@@ -264,8 +266,8 @@ Summary
   Owns 500 (can ALTER/DROP). 10 views read secret columns. 0 dangerous functions executable.
 PASS  500 tables: audit exits 0 (rc=0)
 PASS  500 tables: summary counts 500 tables
-PASS  500 tables: audit under 60s (0.07s)
-PASS  500 tables: --fix under 60s (0.05s)
-500-table audit wall time: 0.07s, --fix: 0.05s
+PASS  500 tables: audit under 60s (0.13s)
+PASS  500 tables: --fix under 60s (0.12s)
+500-table audit wall time: 0.13s, --fix: 0.12s
 
-== result: 75 passed, 0 failed. fixture audit 0.49s, 500-table audit 0.07s, total e2e 8.50s
+== result: 77 passed, 0 failed. fixture audit 0.50s, 500-table audit 0.13s, total e2e 16.63s

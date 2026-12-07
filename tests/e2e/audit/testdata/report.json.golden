@@ -128,35 +128,35 @@
       "id": "no_where",
       "enforced_by": "faultwall",
       "label": "not enforced by audit or Postgres grants",
-      "text": "Writes without a WHERE clause: app_user can UPDATE or DELETE every row of 4 tables in one statement. A grant can't require a WHERE. FaultWall proxy today, in enforce mode: the standard and strict profiles block UPDATE and DELETE without a WHERE.",
+      "text": "Writes without a WHERE clause: app_user can UPDATE or DELETE every row of 4 tables in one statement. A grant can't require a WHERE. FaultWall proxy, in enforce mode: the standard and strict profiles block UPDATE and DELETE without a WHERE.",
       "availability": "proxy"
     },
     {
       "id": "row_cap",
       "enforced_by": "faultwall",
       "label": "not enforced by audit or Postgres grants",
-      "text": "Row-count caps: Postgres has no per-statement limit on rows read or changed. FaultWall proxy today: max_rows limits the rows one statement returns. A cap on rows changed is planned, not in this release.",
+      "text": "Row-count caps: Postgres has no per-statement limit on rows read or changed. FaultWall proxy, in enforce mode: max_rows caps the rows one statement returns, and an action: hold rule pauses UPDATE and DELETE on the tables you name until a person approves.",
       "availability": "partial"
     },
     {
       "id": "approval",
       "enforced_by": "faultwall",
       "label": "not enforced by audit or Postgres grants",
-      "text": "Approval before a write: Postgres can't pause a statement until a person approves it. Planned in the FaultWall app, not in this release: writes that pause until a person approves.",
-      "availability": "planned"
+      "text": "Approval before a write: Postgres can't pause a statement until a person approves it. FaultWall proxy, in enforce mode: an action: hold rule pauses matching writes until a person approves or denies them from the dashboard, Slack or the local API. No decision in time means deny.",
+      "availability": "proxy"
     },
     {
       "id": "agent_identity",
       "enforced_by": "faultwall",
       "label": "not enforced by audit or Postgres grants",
-      "text": "Per-agent identity on a shared login: every agent that connects as app_user looks the same to Postgres. 3 sessions are open as app_user right now (1 application_name value). FaultWall proxy today: each agent is named by application_name, with an optional per-agent auth_token. Per-agent keys are planned in the FaultWall app.",
-      "availability": "partial"
+      "text": "Per-agent identity on a shared login: every agent that connects as app_user looks the same to Postgres. 3 sessions are open as app_user right now (1 application_name value). FaultWall proxy: each agent signs in with its own key, checked with SCRAM-SHA-256 as its Postgres password or carried in application_name, and can run as its own database role (db_role).",
+      "availability": "proxy"
     },
     {
       "id": "query_shape",
       "enforced_by": "faultwall",
       "label": "not enforced by audit or Postgres grants",
-      "text": "Query-shape rules: Postgres can't refuse a statement by its shape (a SELECT with no LIMIT, a bulk export, a query that joins every table). It also can't tell a sensitive read through a view or function from a plain one. FaultWall proxy today, in enforce mode: block by operation, table, column and function per agent.",
+      "text": "Query-shape rules: Postgres can't refuse a statement by its shape (a SELECT with no LIMIT, a bulk export, a query that joins every table). It also can't tell a sensitive read through a view or function from a plain one. FaultWall proxy, in enforce mode: block by operation, table, column and function per agent.",
       "availability": "proxy"
     }
   ],
