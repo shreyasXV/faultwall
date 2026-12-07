@@ -81,8 +81,8 @@ Env shorthand: `FW_HOLD_RULES='UPDATE,DELETE:orders;WRITE@support-agent'`.
 **Privacy:** a hold sends the control plane (and Slack) only the literal-free
 query shape, e.g. `UPDATE users SET email = ? WHERE id = ?`, plus agent,
 table, operation and rule. Faultwall's hosted service and Slack do not receive
-raw statements or parameter values. There is no setting to change this. Viewing
-the full statement is only possible on the customer-run proxy (planned).
+raw statements or parameter values. There is no setting to change this. The full
+statement stays on your own proxy.
 
 ## Tests
 
