@@ -7,6 +7,8 @@ page; full commit lists are linked under each version.
 
 ## [Unreleased]
 
+## [0.7.3] - 2026-12-07
+
 ### Changed
 - Repository layout: the binary lives in `cmd/faultwall/`. Build with
   `go build ./cmd/faultwall` or install with
@@ -15,6 +17,11 @@ page; full commit lists are linked under each version.
 - Demo stack, reference policy, Break-Me kit and load simulator live in
   `examples/`, each documented in `examples/README.md`.
 - CI runs gofmt, go vet, go test and a Docker build on every pull request.
+
+### Fixed
+- A proxy enrolled with the control plane through `FAULTWALL_CONTROL_PLANE_URL`
+  and `FAULTWALL_CONTROL_PLANE_TOKEN` alone, in enforce mode with no local
+  policy file, now starts on the closed base policy instead of exiting.
 
 ## [0.7.2] - 2026-12-07
 
@@ -102,7 +109,8 @@ First public release.
 - Release binaries for darwin-arm64, linux-amd64 and linux-arm64, and a
   one-line installer with checksum verification.
 
-[Unreleased]: https://github.com/shreyasXV/faultwall/compare/v0.7.2...HEAD
+[Unreleased]: https://github.com/shreyasXV/faultwall/compare/v0.7.3...HEAD
+[0.7.3]: https://github.com/shreyasXV/faultwall/compare/v0.7.2...v0.7.3
 [0.7.2]: https://github.com/shreyasXV/faultwall/compare/v0.3.1...v0.7.2
 [0.3.1]: https://github.com/shreyasXV/faultwall/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/shreyasXV/faultwall/releases/tag/v0.3.0
