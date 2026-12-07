@@ -12,9 +12,10 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/shreyasXV/faultwall/actions/workflows/ci.yml"><img src="https://github.com/shreyasXV/faultwall/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://goreportcard.com/report/github.com/shreyasXV/faultwall"><img src="https://goreportcard.com/badge/github.com/shreyasXV/faultwall" alt="Go Report Card"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/go-1.21+-00ADD8.svg" alt="Go 1.21+">
+  <img src="https://img.shields.io/badge/go-1.25+-00ADD8.svg" alt="Go 1.25+">
   <img src="https://img.shields.io/badge/postgres-14+-336791.svg" alt="PostgreSQL 14+">
 </p>
 
