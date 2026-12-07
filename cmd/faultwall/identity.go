@@ -29,18 +29,18 @@ type AgentConnection struct {
 
 // AgentRecord is a persistent record of an agent that has connected
 type AgentRecord struct {
-	AgentID        string    `json:"agent_id"`
-	LastMission    string    `json:"last_mission"`
-	LastSeen       time.Time `json:"last_seen"`
-	FirstSeen      time.Time `json:"first_seen"`
-	Active         bool      `json:"active"`
-	TotalQueries   int       `json:"total_queries"`
-	Violations     int       `json:"violations"`
-	LastPID        int       `json:"last_pid"`
-	LastClientIP   string    `json:"last_client_ip"`
-	Username       string    `json:"username"`
-	TotalRows      int64     `json:"total_rows"`
-	TotalDurationMs float64  `json:"total_duration_ms"`
+	AgentID         string    `json:"agent_id"`
+	LastMission     string    `json:"last_mission"`
+	LastSeen        time.Time `json:"last_seen"`
+	FirstSeen       time.Time `json:"first_seen"`
+	Active          bool      `json:"active"`
+	TotalQueries    int       `json:"total_queries"`
+	Violations      int       `json:"violations"`
+	LastPID         int       `json:"last_pid"`
+	LastClientIP    string    `json:"last_client_ip"`
+	Username        string    `json:"username"`
+	TotalRows       int64     `json:"total_rows"`
+	TotalDurationMs float64   `json:"total_duration_ms"`
 }
 
 // AgentTracker tracks active and historical agent connections

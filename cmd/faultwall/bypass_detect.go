@@ -144,28 +144,28 @@ const (
 // systemBackendTypes are pg_stat_activity backend_type values that are
 // internal Postgres machinery and never represent agent traffic.
 var systemBackendTypes = map[string]struct{}{
-	"autovacuum launcher":   {},
-	"autovacuum worker":     {},
+	"autovacuum launcher":          {},
+	"autovacuum worker":            {},
 	"logical replication launcher": {},
 	"logical replication worker":   {},
-	"walsender":             {},
-	"walreceiver":           {},
-	"walwriter":             {},
-	"checkpointer":          {},
-	"background writer":     {},
-	"archiver":              {},
-	"startup":               {},
-	"background worker":     {},
+	"walsender":                    {},
+	"walreceiver":                  {},
+	"walwriter":                    {},
+	"checkpointer":                 {},
+	"background writer":            {},
+	"archiver":                     {},
+	"startup":                      {},
+	"background worker":            {},
 }
 
 // systemUsernames are role names Postgres / cloud providers use for
 // internal maintenance. Defensive: do not flag a bypass for these even
 // if backend_type is empty (some pg versions / proxies omit it).
 var systemUsernames = map[string]struct{}{
-	"rdsadmin":     {},
-	"rdsrepladmin": {},
-	"rds_superuser": {},
-	"cloudsqladmin": {},
+	"rdsadmin":          {},
+	"rdsrepladmin":      {},
+	"rds_superuser":     {},
+	"cloudsqladmin":     {},
 	"cloudsqlsuperuser": {},
 }
 
@@ -223,7 +223,7 @@ func InitBypassDetectionGuard() {
 	want := strings.ToLower(strings.TrimSpace(os.Getenv("FW_BYPASS_DETECTION")))
 	if want == "false" || want == "0" || want == "off" {
 		bypassDetectionOn.Store(false)
-		log.Printf("REAL-F9 bypass detection DISABLED via FW_BYPASS_DETECTION=%s. " +
+		log.Printf("REAL-F9 bypass detection DISABLED via FW_BYPASS_DETECTION=%s. "+
 			"FaultWall will not warn on direct-to-DB agent connections; verify network "+
 			"isolation through external means.", want)
 		return
@@ -298,8 +298,8 @@ type BypassDetector struct {
 	source   BypassRowSource
 	interval time.Duration
 
-	mu    sync.Mutex
-	seen  map[int]bool // pids we've already warned about this appearance
+	mu   sync.Mutex
+	seen map[int]bool // pids we've already warned about this appearance
 
 	stopOnce sync.Once
 	stop     chan struct{}
@@ -431,7 +431,7 @@ func NewDBBypassRowSource(db *sql.DB) BypassRowSource {
 }
 
 // Snapshot reads pg_stat_activity. backend_type was added in pg10; we
-// COALESCE it to '' for older versions so the classifier sees a stable
+// COALESCE it to ” for older versions so the classifier sees a stable
 // shape.
 func (s *dbBypassRowSource) Snapshot() ([]SessionRow, error) {
 	rows, err := s.db.Query(`

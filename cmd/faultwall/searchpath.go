@@ -95,16 +95,16 @@ func (s *SearchPathState) Set(schemas []string) {
 // Behavior:
 //   - `SET search_path TO a, b;`         → ["a", "b"]
 //   - `SET search_path = "MyS", public;` → ["MyS", "public"] (quoted ident
-//                                          preserves case)
+//     preserves case)
 //   - `SET search_path TO DEFAULT`       → reset
 //   - `RESET search_path`                → reset
 //   - `SET LOCAL search_path TO …`       → applied (we treat LOCAL the same;
-//                                          the proxy isn't transaction-aware
-//                                          enough to scope it; conservative)
+//     the proxy isn't transaction-aware
+//     enough to scope it; conservative)
 //   - `$user` token                      → kept as-is. We don't know the
-//                                          server's `current_user`, so we
-//                                          can't expand it; matching falls
-//                                          through to the next entry.
+//     server's `current_user`, so we
+//     can't expand it; matching falls
+//     through to the next entry.
 //   - any other query                    → returns false, no change.
 //
 // Identifiers fold to lowercase Postgres-style when unquoted; quoted

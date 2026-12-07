@@ -9,12 +9,12 @@ import (
 )
 
 const (
-	defaultMaxTokens    = 8000
-	defaultDiffLines    = 200
+	defaultMaxTokens      = 8000
+	defaultDiffLines      = 200
 	defaultSchemaCacheTTL = 24 * time.Hour
-	defaultWindow       = time.Hour
-	defaultSchedule     = "0 * * * *"
-	defaultTemperature  = 0.2
+	defaultWindow         = time.Hour
+	defaultSchedule       = "0 * * * *"
+	defaultTemperature    = 0.2
 )
 
 // ProposalReport is the metadata + diff handed to a ProposalSink after APA
@@ -55,7 +55,7 @@ func FanOutSinks(sinks ...ProposalSink) ProposalSink {
 // APAConfig is the runtime configuration for one APA run or cron loop.
 type APAConfig struct {
 	Enabled              bool
-	Provider             string        // "openai" | "anthropic" | "fake"
+	Provider             string // "openai" | "anthropic" | "fake"
 	Model                string
 	Schedule             string        // cron expression, default hourly
 	Window               time.Duration // observation look-back window

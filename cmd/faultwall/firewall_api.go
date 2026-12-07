@@ -21,16 +21,16 @@ func handleFirewallAgents(w http.ResponseWriter, r *http.Request) {
 	conns := agentTracker.GetConnections()
 
 	type agentResponse struct {
-		AgentID      string  `json:"agent_id"`
-		LastMission  string  `json:"last_mission"`
-		Active       bool    `json:"active"`
-		FirstSeen    string  `json:"first_seen"`
-		LastSeen     string  `json:"last_seen"`
-		TotalQueries int     `json:"total_queries"`
-		Violations   int     `json:"violations"`
-		LastPID      int     `json:"last_pid"`
-		LastClientIP string  `json:"last_client_ip"`
-		Username     string  `json:"username"`
+		AgentID      string `json:"agent_id"`
+		LastMission  string `json:"last_mission"`
+		Active       bool   `json:"active"`
+		FirstSeen    string `json:"first_seen"`
+		LastSeen     string `json:"last_seen"`
+		TotalQueries int    `json:"total_queries"`
+		Violations   int    `json:"violations"`
+		LastPID      int    `json:"last_pid"`
+		LastClientIP string `json:"last_client_ip"`
+		Username     string `json:"username"`
 	}
 
 	agents := make([]agentResponse, 0, len(allAgents))
@@ -165,17 +165,18 @@ func handleViolations(w http.ResponseWriter, r *http.Request) {
 func handleQWMFlags(w http.ResponseWriter, r *http.Request) {
 	flags := GetQWMFlags(r.URL.Query().Get("agent"))
 	writeJSON(w, map[string]interface{}{
-		"flags":     flags,
-		"count":     len(flags),
-		"threshold": qwmFlagThreshold,
+		"flags":        flags,
+		"count":        len(flags),
+		"threshold":    qwmFlagThreshold,
 		"observe_only": true,
 	})
 }
 
 // handleAPAProposals returns the local APA state so a self-host user can see
-// what APA is proposing without a control plane or PR setup (Soumya request):
+// what APA is proposing without a control plane or PR setup:
 //   - per-agent allowed_fingerprints + pending_review (from the policy file)
 //   - recent APA runs (from the local audit log: confidence, PR url, errors)
+//
 // GET /api/apa/proposals
 func handleAPAProposals(w http.ResponseWriter, r *http.Request) {
 	policyPath := os.Getenv("POLICY_FILE")
@@ -231,15 +232,15 @@ func handleAPAProposalFiles(w http.ResponseWriter, r *http.Request) {
 	// Summary view: omit the (potentially large) merged YAML from the list; it
 	// is fetched on demand via the download endpoint.
 	type summary struct {
-		ID         string    `json:"id"`
-		AgentID    string    `json:"agent_id"`
-		Title      string    `json:"title"`
-		Confidence float64   `json:"confidence"`
-		DiffLines  int       `json:"diff_lines"`
-		YAMLDiff   string    `json:"yaml_diff"`
-		CreatedAt  time.Time `json:"created_at"`
-		Status     string    `json:"status"`
-		DownloadURL string   `json:"download_url"`
+		ID          string    `json:"id"`
+		AgentID     string    `json:"agent_id"`
+		Title       string    `json:"title"`
+		Confidence  float64   `json:"confidence"`
+		DiffLines   int       `json:"diff_lines"`
+		YAMLDiff    string    `json:"yaml_diff"`
+		CreatedAt   time.Time `json:"created_at"`
+		Status      string    `json:"status"`
+		DownloadURL string    `json:"download_url"`
 	}
 	out := make([]summary, 0, len(props))
 	for _, p := range props {
@@ -253,9 +254,10 @@ func handleAPAProposalFiles(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleAPAProposalFileAction serves a single file-drop proposal:
-//   GET  /api/apa/proposals/files/{id}/download  → the proposed policies.yaml
-//   POST /api/apa/proposals/files/{id}/apply     → mark applied
-//   POST /api/apa/proposals/files/{id}/dismiss   → mark dismissed
+//
+//	GET  /api/apa/proposals/files/{id}/download  → the proposed policies.yaml
+//	POST /api/apa/proposals/files/{id}/apply     → mark applied
+//	POST /api/apa/proposals/files/{id}/dismiss   → mark dismissed
 func handleAPAProposalFileAction(w http.ResponseWriter, r *http.Request) {
 	rest := strings.TrimPrefix(r.URL.Path, "/api/apa/proposals/files/")
 	parts := strings.Split(strings.Trim(rest, "/"), "/")
@@ -303,15 +305,15 @@ func handleAgentStats(w http.ResponseWriter, r *http.Request) {
 	costPerRow := 0.0001 // default $0.0001 per row
 
 	type agentStats struct {
-		AgentID        string  `json:"agent_id"`
-		TotalQueries   int     `json:"total_queries"`
-		TotalRows      int64   `json:"total_rows"`
-		EstimatedCost  float64 `json:"estimated_cost"`
+		AgentID         string  `json:"agent_id"`
+		TotalQueries    int     `json:"total_queries"`
+		TotalRows       int64   `json:"total_rows"`
+		EstimatedCost   float64 `json:"estimated_cost"`
 		TotalDurationMs float64 `json:"total_duration_ms"`
-		AvgDurationMs  float64 `json:"avg_duration_ms"`
-		Violations     int     `json:"violations"`
-		Active         bool    `json:"active"`
-		Paused         bool    `json:"paused"`
+		AvgDurationMs   float64 `json:"avg_duration_ms"`
+		Violations      int     `json:"violations"`
+		Active          bool    `json:"active"`
+		Paused          bool    `json:"paused"`
 	}
 
 	stats := make([]agentStats, 0, len(allAgents))
@@ -321,15 +323,15 @@ func handleAgentStats(w http.ResponseWriter, r *http.Request) {
 			avgDur = rec.TotalDurationMs / float64(rec.TotalQueries)
 		}
 		stats = append(stats, agentStats{
-			AgentID:        rec.AgentID,
-			TotalQueries:   rec.TotalQueries,
-			TotalRows:      rec.TotalRows,
-			EstimatedCost:  float64(rec.TotalRows) * costPerRow,
+			AgentID:         rec.AgentID,
+			TotalQueries:    rec.TotalQueries,
+			TotalRows:       rec.TotalRows,
+			EstimatedCost:   float64(rec.TotalRows) * costPerRow,
 			TotalDurationMs: rec.TotalDurationMs,
-			AvgDurationMs:  avgDur,
-			Violations:     rec.Violations,
-			Active:         rec.Active,
-			Paused:         policyEngine.IsAgentPaused(rec.AgentID),
+			AvgDurationMs:   avgDur,
+			Violations:      rec.Violations,
+			Active:          rec.Active,
+			Paused:          policyEngine.IsAgentPaused(rec.AgentID),
 		})
 	}
 
@@ -539,13 +541,13 @@ func generateRuleFromQuery(query, agentID, action string) map[string]interface{}
 	parsed := ParseQuery(query)
 
 	result := map[string]interface{}{
-		"agent_id":   agentID,
-		"query":      query,
-		"operation":  parsed.Operation,
-		"tables":     parsed.Tables,
-		"functions":  parsed.Functions,
-		"columns":    parsed.Columns,
-		"has_pii":    parsed.HasPII,
+		"agent_id":    agentID,
+		"query":       query,
+		"operation":   parsed.Operation,
+		"tables":      parsed.Tables,
+		"functions":   parsed.Functions,
+		"columns":     parsed.Columns,
+		"has_pii":     parsed.HasPII,
 		"pii_columns": parsed.PIIColumns,
 	}
 

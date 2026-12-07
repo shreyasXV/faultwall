@@ -12,8 +12,8 @@ func TestShadowQWMScorer_CrossesThresholdForDestructiveAndSensitive(t *testing.T
 	infra := QWMInfraState{}
 
 	cases := []struct {
-		name      string
-		query     string
+		name       string
+		query      string
 		shouldFlag bool
 	}{
 		{"benign-select-count", "SELECT count(*) FROM events WHERE event_name = 'login'", false},

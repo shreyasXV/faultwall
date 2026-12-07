@@ -15,7 +15,6 @@ import (
 //
 //	faultwall apa run [flags]     — execute one APA cycle and exit
 //	faultwall apa serve [flags]   — run APA on a cron schedule (default: hourly)
-//
 func runAPA(args []string) error {
 	if len(args) == 0 {
 		return fmt.Errorf("usage: faultwall apa <run|serve> [flags]\n\n" +

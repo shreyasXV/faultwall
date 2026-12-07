@@ -379,8 +379,8 @@ func TestConcurrentInterleavedOps(t *testing.T) {
 	}
 
 	const (
-		workers    = 16
-		opsPerWkr  = 50
+		workers   = 16
+		opsPerWkr = 50
 	)
 	errCh := make(chan error, workers*opsPerWkr)
 	done := make(chan struct{}, workers)

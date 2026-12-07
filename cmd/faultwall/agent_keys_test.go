@@ -351,7 +351,7 @@ func TestKeyPasswordAuthWire(t *testing.T) {
 	}
 }
 
-// Wave 2 pulled forward (Soumya, 2026-10-04): control-plane "ask first" pauses
+// Control-plane "ask first" pauses
 // the statement until a person approves. Held statements still leave the
 // proxy only as a literal-free shape (hold_cp.go).
 func TestAskFirstPausesByDefault(t *testing.T) {

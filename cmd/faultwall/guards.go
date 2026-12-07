@@ -69,26 +69,26 @@ func setUnqualifiedAllowNormalization(on bool) {
 // InitUnqualifiedAllowGuard runs the F2 self-check and engages the guard if
 // the check confirms the normalization is correct. The contract checked is:
 //
-//   1. Bare "feedback" must match an allow list of {"public.*"}.
-//      (The bug: pre-fix this returned false because "feedback" doesn't
-//      have the "public." prefix. The fix: normalize to "public.feedback"
-//      for the allow match.)
+//  1. Bare "feedback" must match an allow list of {"public.*"}.
+//     (The bug: pre-fix this returned false because "feedback" doesn't
+//     have the "public." prefix. The fix: normalize to "public.feedback"
+//     for the allow match.)
 //
-//   2. Bare "feedback" must NOT match an allow list of {"public.users"}.
-//      (Verifies the normalization didn't slip into a "match anything in
-//      the schema" wildcard.)
+//  2. Bare "feedback" must NOT match an allow list of {"public.users"}.
+//     (Verifies the normalization didn't slip into a "match anything in
+//     the schema" wildcard.)
 //
-//   3. A schema-qualified reference outside the allow list must still be
-//      blocked: "secret.keys" must not match {"public.*"}. This guards
-//      against an over-eager normalization that loses the schema.
+//  3. A schema-qualified reference outside the allow list must still be
+//     blocked: "secret.keys" must not match {"public.*"}. This guards
+//     against an over-eager normalization that loses the schema.
 //
 // If any check disagrees, we log a clear WARNING, leave the guard OFF, and
 // the proxy falls back to the original (stricter) isTableAllowed behavior.
 func InitUnqualifiedAllowGuard() {
 	if !unqualifiedAllowNormalizationCandidatePass() {
-		log.Printf("⚠️  F2 self-check FAILED: unqualified-name allow-path normalization disabled. "+
-			"isTableAllowed will fall back to the prior (block-on-bare-name) behavior. "+
-			"Agents emitting unqualified ORM table names may be over-blocked under public.* allow lists. "+
+		log.Printf("⚠️  F2 self-check FAILED: unqualified-name allow-path normalization disabled. " +
+			"isTableAllowed will fall back to the prior (block-on-bare-name) behavior. " +
+			"Agents emitting unqualified ORM table names may be over-blocked under public.* allow lists. " +
 			"This is a fail-safe (closed) state, not a security regression.")
 		unqualifiedAllowNormalizationOn.Store(false)
 		return
@@ -279,11 +279,11 @@ func LogIdentitySpoofWarning(cfg *PolicyConfig) bool {
 // dbIsolationProbeResult captures what the probe observed. Returned for
 // tests; the production path only logs.
 type dbIsolationProbeResult struct {
-	Disabled    bool   // probe was disabled by config — nothing was tried
-	ProbeError  string // probe itself errored (DNS, etc) — non-fatal
-	Address     string // upstream address that was probed
-	Reachable   bool   // TCP-dial from the proxy host succeeded
-	DurationMs  int64  // wall-clock for the dial attempt
+	Disabled   bool   // probe was disabled by config — nothing was tried
+	ProbeError string // probe itself errored (DNS, etc) — non-fatal
+	Address    string // upstream address that was probed
+	Reachable  bool   // TCP-dial from the proxy host succeeded
+	DurationMs int64  // wall-clock for the dial attempt
 }
 
 // dbIsolationDialer is overridable for tests so they don't depend on real
@@ -303,12 +303,13 @@ var nowFunc = time.Now
 // continues. The probe never blocks startup beyond its dial timeout.
 //
 // Behavior matrix:
-//   db_isolation_check=false       → skip silently, return Disabled=true
-//   reachable & probe ok           → loud WARN: DB port directly reachable
-//                                    from proxy host, isolation NOT proven
-//   unreachable & probe ok         → INFO: DB port not reachable from proxy
-//                                    host (good signal, not a guarantee)
-//   probe errored                  → WARN: probe could not run, continue
+//
+//	db_isolation_check=false       → skip silently, return Disabled=true
+//	reachable & probe ok           → loud WARN: DB port directly reachable
+//	                                 from proxy host, isolation NOT proven
+//	unreachable & probe ok         → INFO: DB port not reachable from proxy
+//	                                 host (good signal, not a guarantee)
+//	probe errored                  → WARN: probe could not run, continue
 func RunDBIsolationProbe(upstreamAddr string) dbIsolationProbeResult {
 	if strings.ToLower(strings.TrimSpace(os.Getenv("FW_DB_ISOLATION_CHECK"))) == "false" {
 		log.Printf("F9 DB-port isolation probe DISABLED via FW_DB_ISOLATION_CHECK=false. " +

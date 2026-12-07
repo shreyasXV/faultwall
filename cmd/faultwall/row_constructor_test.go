@@ -90,14 +90,18 @@ func TestRowConstructorTableExtraction(t *testing.T) {
 	if !pq.UsedAST {
 		t.Fatal("AST parse failed")
 	}
-	
+
 	foundUsers := false
 	foundPayments := false
 	for _, tbl := range pq.Tables {
-		if strings.Contains(tbl, "users") { foundUsers = true }
-		if strings.Contains(tbl, "payments") { foundPayments = true }
+		if strings.Contains(tbl, "users") {
+			foundUsers = true
+		}
+		if strings.Contains(tbl, "payments") {
+			foundPayments = true
+		}
 	}
-	
+
 	fmt.Printf("Extracted tables: %v\n", pq.Tables)
 	if !foundUsers {
 		t.Error("Missing 'users' table from ROW() subquery")

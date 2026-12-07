@@ -213,9 +213,9 @@ func TestOperationCategoryCompleteness(t *testing.T) {
 
 func TestMultiStatementOperations(t *testing.T) {
 	tests := []struct {
-		name       string
-		query      string
-		wantOps    []string
+		name        string
+		query       string
+		wantOps     []string
 		wantFirstOp string
 	}{
 		{
@@ -264,9 +264,9 @@ func TestMultiStatementOperations(t *testing.T) {
 
 func TestSetRoleDetection(t *testing.T) {
 	tests := []struct {
-		name   string
-		query  string
-		wantOp string
+		name    string
+		query   string
+		wantOp  string
 		wantCat string
 	}{
 		{"SET_ROLE", "SET ROLE superuser", "SET_ROLE", "DCL"},
@@ -765,9 +765,9 @@ func TestAlterTableDefaultSubquery(t *testing.T) {
 
 func TestCreateTriggerFunctionExtraction(t *testing.T) {
 	tests := []struct {
-		name      string
-		query     string
-		wantFuncs []string
+		name       string
+		query      string
+		wantFuncs  []string
 		wantTables []string
 	}{
 		{
@@ -1161,7 +1161,6 @@ func TestXmlExprExtraction(t *testing.T) {
 	}
 }
 
-
 func TestValuesListExtraction(t *testing.T) {
 	tests := []struct {
 		name      string
@@ -1311,8 +1310,8 @@ func TestRangeFunctionAndIndirectionTableExtraction(t *testing.T) {
 
 func TestStatFuncWithRegclassDetection(t *testing.T) {
 	queries := []struct {
-		query     string
-		wantFuncs []string
+		query       string
+		wantFuncs   []string
 		wantRegproc bool
 	}{
 		{

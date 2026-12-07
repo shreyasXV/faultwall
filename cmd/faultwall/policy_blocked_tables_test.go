@@ -11,10 +11,10 @@ import "testing"
 // That let any agent evade blocked_tables by omitting the schema prefix.
 func TestIsTableBlocked_SchemaAgnostic(t *testing.T) {
 	cases := []struct {
-		name    string
-		table   string
-		list    []string
-		want    bool
+		name  string
+		table string
+		list  []string
+		want  bool
 	}{
 		// Exact matches (regression check — must still work)
 		{"exact qualified", "public.users", []string{"public.users"}, true},

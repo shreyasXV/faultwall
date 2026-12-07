@@ -33,14 +33,14 @@ import (
 
 // WorldModelArtifact is the on-disk model (schema faultwall.qwm.worldmodel.v1).
 type WorldModelArtifact struct {
-	Schema      string             `json:"schema"`
-	SLOms       float64            `json:"slo_ms"`
-	PThreshold  float64            `json:"p_threshold"`
-	Platt       PlattParams        `json:"platt"`
-	Servers     float64            `json:"servers"`
-	LowUtil     float64            `json:"low_util"`
-	BaseMsByFP  map[string]float64 `json:"base_ms_by_fp"`
-	Meta        map[string]any     `json:"meta,omitempty"`
+	Schema     string             `json:"schema"`
+	SLOms      float64            `json:"slo_ms"`
+	PThreshold float64            `json:"p_threshold"`
+	Platt      PlattParams        `json:"platt"`
+	Servers    float64            `json:"servers"`
+	LowUtil    float64            `json:"low_util"`
+	BaseMsByFP map[string]float64 `json:"base_ms_by_fp"`
+	Meta       map[string]any     `json:"meta,omitempty"`
 }
 
 // PlattParams are the logistic-calibration coefficients mapping the log-ratio of

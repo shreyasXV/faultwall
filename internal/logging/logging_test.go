@@ -8,9 +8,9 @@ import (
 
 func TestRedact_JWT(t *testing.T) {
 	tests := []struct {
-		name   string
-		input  string
-		wantIn string // substring that MUST appear in output
+		name      string
+		input     string
+		wantIn    string // substring that MUST appear in output
 		wantNotIn string // substring that must NOT appear
 	}{
 		{

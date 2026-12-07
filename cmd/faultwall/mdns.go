@@ -20,8 +20,8 @@ import (
 )
 
 const (
-	mdnsAddr  = "224.0.0.251:5353"
-	mdnsTTL   = 120
+	mdnsAddr         = "224.0.0.251:5353"
+	mdnsTTL          = 120
 	defaultLocalHost = "faultwall.local"
 )
 
@@ -120,24 +120,24 @@ func buildMDNSAnswer(qid uint16, name string, ip net.IP) []byte {
 	put16 := func(v uint16) { b = append(b, byte(v>>8), byte(v)) }
 	put32 := func(v uint32) { b = append(b, byte(v>>24), byte(v>>16), byte(v>>8), byte(v)) }
 
-	put16(qid)      // transaction id
-	put16(0x8400)   // flags: response + authoritative
-	put16(0)        // questions
-	put16(1)        // answers
-	put16(0)        // authority
-	put16(0)        // additional
+	put16(qid)    // transaction id
+	put16(0x8400) // flags: response + authoritative
+	put16(0)      // questions
+	put16(1)      // answers
+	put16(0)      // authority
+	put16(0)      // additional
 
 	// Answer name (labels)
 	for _, lbl := range strings.Split(name, ".") {
 		b = append(b, byte(len(lbl)))
 		b = append(b, []byte(lbl)...)
 	}
-	b = append(b, 0)        // end of name
-	put16(1)                // type A
-	put16(0x8001)           // class IN + cache-flush bit
-	put32(mdnsTTL)          // TTL
-	put16(4)                // rdlength
-	b = append(b, ip4...)   // rdata
+	b = append(b, 0)      // end of name
+	put16(1)              // type A
+	put16(0x8001)         // class IN + cache-flush bit
+	put32(mdnsTTL)        // TTL
+	put16(4)              // rdlength
+	b = append(b, ip4...) // rdata
 	return b
 }
 

@@ -17,7 +17,7 @@ const observationMaxRecords = 10_000          // force-flush before map grows be
 // FingerprintObservation is one record per (agentID, fingerprint) pair, written
 // to disk as JSONL and read by the policygen CLI to generate draft policies.
 type FingerprintObservation struct {
-	Schema        string    `json:"schema"`         // always observationSchema — version sentinel
+	Schema        string    `json:"schema"` // always observationSchema — version sentinel
 	AgentID       string    `json:"agent_id"`
 	Fingerprint   string    `json:"fingerprint"`    // pg_query.Fingerprint() hex
 	NormalizedSQL string    `json:"normalized_sql"` // first query seen, for human review

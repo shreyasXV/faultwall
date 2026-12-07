@@ -443,7 +443,7 @@ func TestLegacyMissionConditions(t *testing.T) {
 
 func TestProfileWithBlockedFunctions(t *testing.T) {
 	pe := newTestEngine(&PolicyConfig{
-		DefaultPolicy:   "deny",
+		DefaultPolicy:    "deny",
 		BlockedFunctions: []string{"pg_sleep"},
 		Agents: map[string]AgentPolicy{
 			"agent1": {Profile: "permissive"},
@@ -670,7 +670,7 @@ func TestExpandedBlocklistCoverage(t *testing.T) {
 		{"SELECT version()", "version() recon"},
 		{"SELECT current_setting('server_version')", "current_setting recon"},
 		{"SELECT pg_advisory_lock(1)", "advisory lock DoS"},
-		{"SELECT pg_try_advisory_lock(1)", "try advisory lock"},  // not matching pg_advisory_lock* — separate pattern needed
+		{"SELECT pg_try_advisory_lock(1)", "try advisory lock"}, // not matching pg_advisory_lock* — separate pattern needed
 		{"SELECT generate_series(1, 1000000000)", "generate_series resource exhaustion"},
 		{"SELECT repeat('A', 1000000000)", "repeat resource exhaustion"},
 		{"SELECT lo_export(1234, '/tmp/pwned')", "lo_export via wildcard"},
@@ -855,7 +855,7 @@ func TestHasTrivialWhereUnit(t *testing.T) {
 		{"DELETE FROM t WHERE id = 42", false},
 		{"DELETE FROM t WHERE name = 'test'", false},
 		{"DELETE FROM t", false}, // no WHERE at all
-		{"SELECT 1", false},     // no WHERE
+		{"SELECT 1", false},      // no WHERE
 		{"DELETE FROM t WHERE '1'='1'", true},
 		{"DELETE FROM t WHERE 1<>0", true},
 		{"DELETE FROM t WHERE 0 < 1", true},
@@ -926,7 +926,7 @@ func TestUnidentifiedBlockedTable(t *testing.T) {
 
 func TestUnidentifiedBlockedFunction(t *testing.T) {
 	pe := newTestEngine(&PolicyConfig{
-		DefaultPolicy:   "deny",
+		DefaultPolicy:    "deny",
 		BlockedFunctions: []string{"pg_read_file", "pg_sleep"},
 		Unidentified: UnidentifiedPolicy{
 			Policy: "monitor",
@@ -945,7 +945,7 @@ func TestUnidentifiedBlockedFunction(t *testing.T) {
 
 func TestUnidentifiedSafeQueryMonitored(t *testing.T) {
 	pe := newTestEngine(&PolicyConfig{
-		DefaultPolicy:   "deny",
+		DefaultPolicy:    "deny",
 		BlockedFunctions: []string{"pg_sleep"},
 		Unidentified: UnidentifiedPolicy{
 			Policy:        "monitor",
@@ -996,7 +996,7 @@ func TestUnidentifiedDenyStillRejectsAll(t *testing.T) {
 
 func TestUnidentifiedAllowNoViolation(t *testing.T) {
 	pe := newTestEngine(&PolicyConfig{
-		DefaultPolicy:   "deny",
+		DefaultPolicy:    "deny",
 		BlockedFunctions: []string{"pg_sleep"},
 		Unidentified: UnidentifiedPolicy{
 			Policy: "allow",
@@ -1012,7 +1012,7 @@ func TestUnidentifiedAllowNoViolation(t *testing.T) {
 
 func TestUnidentifiedAllowStillBlocksFunctions(t *testing.T) {
 	pe := newTestEngine(&PolicyConfig{
-		DefaultPolicy:   "deny",
+		DefaultPolicy:    "deny",
 		BlockedFunctions: []string{"pg_sleep"},
 		Unidentified: UnidentifiedPolicy{
 			Policy: "allow",
@@ -1071,7 +1071,7 @@ func TestTrivialWhereExpandedPatterns(t *testing.T) {
 
 func TestObfuscationFunctionsBlocked(t *testing.T) {
 	pe := newTestEngine(&PolicyConfig{
-		DefaultPolicy:   "deny",
+		DefaultPolicy:    "deny",
 		BlockedFunctions: []string{"chr", "encode", "decode", "convert_from", "reverse", "overlay", "lpad"},
 		Agents: map[string]AgentPolicy{
 			"agent1": {Profile: "standard"},
@@ -1179,7 +1179,7 @@ func TestStandardBlocksDDL(t *testing.T) {
 
 func TestJsonXmlArrayFunctionsBlocked(t *testing.T) {
 	pe := newTestEngine(&PolicyConfig{
-		DefaultPolicy:   "deny",
+		DefaultPolicy:    "deny",
 		BlockedFunctions: []string{"json_agg", "json_each*", "jsonb_path_query*", "unnest", "array_agg", "xpath", "xpath_exists", "row_to_json", "json_strip_nulls", "jsonb_strip_nulls", "jsonb_insert", "jsonb_set", "json_build_array", "jsonb_build_array"},
 		Agents: map[string]AgentPolicy{
 			"agent1": {Profile: "standard"},
@@ -1314,7 +1314,7 @@ func TestCaseWhenHiddenTableBlocked(t *testing.T) {
 		DefaultPolicy: "deny",
 		Agents: map[string]AgentPolicy{
 			"agent1": {
-				Profile: "standard",
+				Profile:       "standard",
 				BlockedTables: []string{"public.users"},
 				Missions: map[string]MissionPolicy{
 					"read": {Tables: []string{"public.feedback"}},

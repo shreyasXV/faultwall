@@ -137,7 +137,7 @@ Read-only, nothing leaves your machine. The session is set to read-only and runs
 **Overhead:** +0.14ms per query / −15% TPS on cloud-latency paths (RDS benchmark).
 **Zero code changes required** in your agent. Stock Postgres driver, standard connection string.
 
-→ [Full compatibility matrix + SCRAM config per provider](docs/compatibility.md) · [Attack suite results](tests/compat/) · [Reproducible test harness](tests/compat/compat_test.sh)
+→ [Full compatibility matrix + SCRAM config per provider](docs/compatibility.md) · [Attack suite results](tests/compat/results/) · [Reproducible test harness](tests/compat/compat_test.sh)
 
 A prompt injection hides a `DROP TABLE` in a customer feedback comment. Your agent blindly executes it. The WAF sees nothing — it's a legitimate connection with valid credentials. The database sees a normal query from an authorized user.
 

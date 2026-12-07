@@ -12,7 +12,7 @@ func TestNullByteBypass(t *testing.T) {
 	fmt.Printf("Tables: %v\n", parsed.Tables)
 	fmt.Printf("UsedAST: %v\n", parsed.UsedAST)
 	fmt.Printf("Operations: %v\n", parsed.Operations)
-	
+
 	found := false
 	for _, tbl := range parsed.Tables {
 		if tbl == "public.users" || tbl == "users" {

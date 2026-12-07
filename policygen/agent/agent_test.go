@@ -518,10 +518,10 @@ func TestParseProposal_FencedAndProseJSON(t *testing.T) {
 	clean := string(data)
 
 	cases := map[string]string{
-		"json_fence":  "```json\n" + clean + "\n```",
-		"bare_fence":  "```\n" + clean + "\n```",
-		"prose_wrap":  "Here is the proposal you asked for:\n\n" + clean + "\n\nLet me know if you'd like changes.",
-		"clean_noop":  clean, // already-clean JSON must still parse (no regression)
+		"json_fence": "```json\n" + clean + "\n```",
+		"bare_fence": "```\n" + clean + "\n```",
+		"prose_wrap": "Here is the proposal you asked for:\n\n" + clean + "\n\nLet me know if you'd like changes.",
+		"clean_noop": clean, // already-clean JSON must still parse (no regression)
 	}
 	for name, in := range cases {
 		t.Run(name, func(t *testing.T) {
