@@ -56,4 +56,4 @@ COMMIT;
 --   - Per-agent identity: if more than one agent uses fw_agent_support_bot, Postgres sees them as the same role. FaultWall proxy: each agent signs in with its own key, checked with SCRAM-SHA-256 as its Postgres password or carried in application_name, and can run as its own database role (db_role).
 --   - Query-shape rules: Postgres can't refuse a statement by its shape (a SELECT with no LIMIT, a bulk export, a query that joins every table). FaultWall proxy, in enforce mode: block by operation, table, column and function per agent.
 --
--- Want this for your agent's real traffic? Free 48h read: https://faultwall.com
+-- Want this for your agent's real traffic? Free 48h read: https://faultwall.tech

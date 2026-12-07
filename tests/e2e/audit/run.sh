@@ -2,7 +2,7 @@
 # tests/e2e/audit/run.sh: end-to-end check of `faultwall audit` and --fix.
 #
 # Needs a local Postgres with a superuser (trust auth is fine) and psql.
-#   PGHOST=127.0.0.1 PGPORT=5544 PGUSER=ec2-user tests/e2e/audit/run.sh
+#   PGHOST=127.0.0.1 PGPORT=5544 PGUSER=postgres tests/e2e/audit/run.sh
 #
 # Creates scratch databases fwa_scratch / fwa_scratch_copy / fwa_scratch500 and
 # roles fwa_* / fw_agent_e2e*, and drops them all on exit. Writes the log to
@@ -12,7 +12,7 @@ set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../../.." && pwd)"
 LOG="$HERE/last-run.txt"
-export PGHOST="${PGHOST:-127.0.0.1}" PGPORT="${PGPORT:-5544}" PGUSER="${PGUSER:-ec2-user}"
+export PGHOST="${PGHOST:-127.0.0.1}" PGPORT="${PGPORT:-5544}" PGUSER="${PGUSER:-postgres}"
 PATH="/opt/homebrew/opt/postgresql@16/bin:$PATH"
 BIN="${FW_BIN:-/tmp/fw-audit-e2e/faultwall}"
 TMP="$(mktemp -d /tmp/fw-audit-e2e.XXXXXX)"
@@ -113,8 +113,8 @@ check "no maturity wording in report" bash -c "! grep -qiE 'planned|not in this 
 for c in "Writes without a WHERE clause" "Row-count caps" "Approval before a write" "Per-agent identity on a shared login" "Query-shape rules"; do
   check "Faultwall control listed: $c" has "$O" "  - $c"
 done
-check "last line is the one CTA" bash -c "[ \"\$(tail -n1 '$O')\" = \"Want this for your agent's real traffic? Free 48h read: https://faultwall.com\" ]"
-check "CTA URL appears exactly once" bash -c "[ \$(grep -c 'Free 48h read: https://faultwall.com' '$O') = 1 ]"
+check "last line is the one CTA" bash -c "[ \"\$(tail -n1 '$O')\" = \"Want this for your agent's real traffic? Free 48h read: https://faultwall.tech\" ]"
+check "CTA URL appears exactly once" bash -c "[ \$(grep -c 'Free 48h read: https://faultwall.tech' '$O') = 1 ]"
 check "no em/en dashes" bash -c "! LC_ALL=C grep -q \$'\xe2\x80\x94\|\xe2\x80\x93' '$O'"
 check "no hype words" bash -c "! grep -qiwE 'comprehensive|robust|seamless|seamlessly|powerful|effortless|cutting-edge|revolutionary' '$O'"
 check "no emoji (ASCII only)" bash -c "! LC_ALL=C grep -q '[^ -~]' '$O'"

@@ -14,7 +14,7 @@ import (
 	"github.com/jackc/pgx/v5/pgconn"
 )
 
-const dsn = "postgres://ec2-user@127.0.0.1:5547/fw_appr_e2e?sslmode=disable&application_name=agent:support-agent:mission:pgx"
+const dsn = "postgres://postgres@127.0.0.1:5547/fw_appr_e2e?sslmode=disable&application_name=agent:support-agent:mission:pgx"
 const api = "http://127.0.0.1:18099/api/holds"
 
 var fails []string

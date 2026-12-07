@@ -9,7 +9,7 @@ DB="${4}"
 USER="${5}"
 PASS="${6}"
 
-PSQL=/opt/homebrew/opt/postgresql@16/bin/psql
+PSQL=${PSQL:-psql}
 OUT=/tmp/attack-${TARGET}.log
 echo "==== ATTACK SUITE: $TARGET ====" > $OUT
 echo "Target: $HOST:$PORT" >> $OUT

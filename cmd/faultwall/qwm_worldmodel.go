@@ -22,7 +22,7 @@ import (
 //	P_breach     = sigmoid(a * log(predicted_ms / SLO) + b)   (Platt-calibrated)
 //	decision     = reject iff P_breach > p_threshold
 //
-// Two hard lessons from the prototype, encoded here:
+// Two design rules, encoded here:
 //  1. base_service_ms is the query's own OBSERVED UNLOADED latency keyed by
 //     fingerprint — NOT the planner cost (Postgres mis-costs functions ~20×).
 //  2. utilization must be a FAST signal (active backends / cores), never the
@@ -51,7 +51,7 @@ type PlattParams struct {
 }
 
 // defaultWorldModel returns sane cold-start parameters so the scorer is useful
-// before any artifact is trained. These mirror the prototype's defaults: an 8s
+// before any artifact is trained. The defaults are: an 8s
 // SLO, reject at P>=0.5, and a Platt curve that puts P~0.5 right around
 // predicted==SLO (a·log(1)+b small) and saturates as predicted exceeds it.
 func defaultWorldModel() *WorldModelArtifact {

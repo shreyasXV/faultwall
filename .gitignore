@@ -34,3 +34,6 @@ mcp_config.json
 /wordmark*.png
 
 /examples/load-simulator/load-simulator
+
+# local e2e run logs
+tests/**/last-run*.txt

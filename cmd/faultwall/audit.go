@@ -33,9 +33,7 @@ import (
 )
 
 // auditReadURL is the free 48h read offer. Keep it in one place.
-// Points at the homepage until faultwall.com/read is published (founder
-// approval of the copy); switch back with a one-line change.
-const auditReadURL = "https://faultwall.com"
+const auditReadURL = "https://faultwall.tech"
 
 // auditCTA is the single closing line of the human report.
 const auditCTA = "Want this for your agent's real traffic? Free 48h read: " + auditReadURL

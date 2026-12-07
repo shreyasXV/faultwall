@@ -31,7 +31,7 @@ var (
 	observationStore *ObservationStore
 	qwmScorer        QWMScorer
 	qwmStateSampler  *StateSampler
-	qwmFlagThreshold = 0.7 // shadow mode: flag but never block
+	qwmFlagThreshold = 0.7 // QWM flags queries whose breach probability is above this
 )
 
 func main() {

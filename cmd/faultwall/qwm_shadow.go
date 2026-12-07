@@ -39,7 +39,7 @@ type QWMInfraState struct {
 	Utilization     float64 // ρ proxy: max(active_backends, cpu)/cores, [0,~)
 }
 
-// shadowQWMScorer is the built-in logistic regression scorer used in shadow mode.
+// shadowQWMScorer is the built-in logistic regression scorer.
 // Weights are loaded from a JSON file produced by `schemaghost qwm train`.
 type shadowQWMScorer struct {
 	mu      sync.RWMutex

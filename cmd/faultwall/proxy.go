@@ -1330,7 +1330,7 @@ func logMonitored(agent, query string, v *PolicyViolation) {
 		colorYellow, colorBold, colorReset, agent, detail, querySnippet(query))
 }
 
-// scoreQueryShadow runs the QWM scorer in shadow mode (observe-only, never blocks).
+// scoreQueryShadow runs the QWM scorer on a statement and records its risk flag.
 // pq is the already-parsed query from safeCheckQuery — no second CGO call.
 //
 // RFC-003: infra is now the LIVE DB-state snapshot from the StateSampler (not the

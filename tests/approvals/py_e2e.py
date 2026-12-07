@@ -2,7 +2,7 @@ import json, sys, threading, time, urllib.request
 import psycopg
 from psycopg import errors
 
-DSN = "host=127.0.0.1 port=5547 dbname=fw_appr_e2e user=ec2-user application_name=agent:support-agent:mission:e2e"
+DSN = "host=127.0.0.1 port=5547 dbname=fw_appr_e2e user=postgres application_name=agent:support-agent:mission:e2e"
 API = "http://127.0.0.1:18099/api/holds"
 results = []
 
