@@ -111,7 +111,7 @@ func auditNetworkWalk(t *testing.T, isRoot func(name string, isInit bool) bool) 
 	})
 	info := &types.Info{Uses: map[*ast.Ident]types.Object{}, Defs: map[*ast.Ident]types.Object{}, Selections: map[*ast.SelectorExpr]*types.Selection{}}
 	conf := types.Config{Importer: imp, Error: func(error) {}}
-	pkg, _ := conf.Check("github.com/shreyasXV/faultwall", fset, files, info)
+	pkg, _ := conf.Check("github.com/shreyasXV/faultwall/cmd/faultwall", fset, files, info)
 	if pkg == nil {
 		t.Fatal("type-check failed")
 	}

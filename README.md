@@ -263,7 +263,12 @@ When you're ready to block, write a policy (below) and run in proxy mode.
 
 ```bash
 git clone https://github.com/shreyasXV/faultwall && cd faultwall
-go build -o faultwall .
+go build -o faultwall ./cmd/faultwall
+```
+
+Or install with Go (needs a C compiler, since the SQL parser uses cgo):
+```bash
+go install github.com/shreyasXV/faultwall/cmd/faultwall@latest
 ```
 
 Or use Docker:
@@ -665,7 +670,7 @@ When enrolled, each statement sends one event:
 
 | Setting | Effect |
 |---------|--------|
-| *(unset)* | **on** when enrolled (`telemetryQueryShapeDefault` in `telemetry_client.go`) |
+| *(unset)* | **on** when enrolled (`telemetryQueryShapeDefault` in `cmd/faultwall/telemetry_client.go`) |
 | `FW_TELEMETRY_QUERY_SHAPE=off` (or `false`/`0`) | never send shapes |
 | `FW_TELEMETRY_QUERY_SHAPE=on` | send shapes |
 | `query_shape = false` in `[control_plane]` | same as off; the env var wins |
@@ -796,7 +801,7 @@ Then set the agent's **Database role** to `fw_ro_support_agent` on the Agents pa
 ```bash
 git clone https://github.com/shreyasXV/faultwall
 cd faultwall
-go build -o faultwall .
+go build -o faultwall ./cmd/faultwall
 go test ./...
 ```
 

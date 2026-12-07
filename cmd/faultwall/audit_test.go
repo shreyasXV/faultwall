@@ -253,7 +253,7 @@ func TestAuditFixGolden(t *testing.T) {
 
 func compareAuditGolden(t *testing.T, name string, got []byte) {
 	t.Helper()
-	path := filepath.Join("tests", "e2e", "audit", "testdata", name)
+	path := filepath.Join("..", "..", "tests", "e2e", "audit", "testdata", name)
 	if *updateAuditGolden {
 		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 			t.Fatal(err)

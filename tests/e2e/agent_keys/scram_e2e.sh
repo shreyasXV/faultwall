@@ -32,7 +32,7 @@ HBA=$(PU -d postgres -Atc "select string_agg(distinct auth_method, ',') from pg_
 for f in $CPREPO/migrations/0*.sql; do $P -d $CPDB -f $f >/dev/null || { echo "migration failed: $f"; exit 1; }; done
 
 (cd $CPREPO && go build -o $W/cp ./cmd/controlplane) || exit 1
-(cd $ROOT && go build -o $W/faultwall .) || exit 1
+(cd $ROOT && go build -o $W/faultwall ./cmd/faultwall) || exit 1
 
 FWCP_LISTEN=127.0.0.1:18091 FWCP_DATABASE_URL="postgres://ec2-user@127.0.0.1:5544/$CPDB?sslmode=disable" \
   FWCP_GOTRUE_JWT_SECRET=e2e-secret-e2e-secret-e2e-secret-e2e-secret FWCP_PUBLIC_BASE_URL=http://127.0.0.1:18091 \

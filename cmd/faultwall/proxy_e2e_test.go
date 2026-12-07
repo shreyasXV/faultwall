@@ -3,7 +3,7 @@ package main
 // End-to-end check of the watch-only proxy against a real Postgres.
 // Opt-in (downloads ~30MB of Postgres binaries on first run):
 //
-//	FW_E2E=1 go test -run TestE2E -v .
+//	FW_E2E=1 go test -run TestE2E -v ./cmd/faultwall
 
 import (
 	"database/sql"

@@ -53,7 +53,7 @@ jobs:
             git config --global --add safe.directory /src &&
             CGO_ENABLED=1 GOOS=linux go build -trimpath \
               -ldflags \"-s -w -X main.Version=${VERSION} -linkmode external -extldflags '-static'\" \
-              -o dist/${out} ."
+              -o dist/${out} ./cmd/faultwall"
           sudo chown -R "$(id -u)" dist
           file "dist/${out}" | tee /dev/stderr | grep -q 'statically linked'
           (cd dist && tar -czf "${out}.tar.gz" "${out}" && rm "${out}")
@@ -73,7 +73,7 @@ jobs:
           out="faultwall-${VERSION}-${GOOS}-${GOARCH}"
           go build -trimpath \
             -ldflags "-s -w -X main.Version=${VERSION}" \
-            -o "dist/${out}" .
+            -o "dist/${out}" ./cmd/faultwall
           (cd dist && tar -czf "${out}.tar.gz" "${out}" && rm "${out}")
           (cd dist && shasum -a 256 "${out}.tar.gz" > "${out}.sha256")
           ls -la dist/

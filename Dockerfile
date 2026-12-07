@@ -9,12 +9,9 @@ COPY go.mod go.sum ./
 RUN go mod download
 
 # Copy source
-COPY *.go ./
-COPY policygen/ ./policygen/
+COPY cmd/ ./cmd/
 COPY internal/ ./internal/
-COPY templates/ ./templates/
-COPY assets/ ./assets/
-COPY policies.yaml ./
+COPY policygen/ ./policygen/
 
 # Build static binary with CGo (required for pg_query_go).
 # Do NOT hardcode GOARCH — it breaks Apple Silicon builds. Go's default matches
@@ -22,7 +19,7 @@ COPY policies.yaml ./
 ARG TARGETARCH
 RUN CGO_ENABLED=1 GOOS=linux go build \
     -ldflags="-w -s -linkmode external -extldflags '-static'" \
-    -o faultwall .
+    -o faultwall ./cmd/faultwall
 
 # ──────────────────────────────────────────
 FROM alpine:3.19
@@ -32,10 +29,9 @@ WORKDIR /app
 # Install CA certs for TLS connections
 RUN apk add --no-cache ca-certificates tzdata
 
-# Copy binary and templates
+# Copy binary and templates (templates are also embedded in the binary)
 COPY --from=builder /build/faultwall /app/faultwall
-COPY templates/ /app/templates/
-COPY assets/logos/ /app/assets/logos/
+COPY cmd/faultwall/templates/ /app/templates/
 
 # Non-root user
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup

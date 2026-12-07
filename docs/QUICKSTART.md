@@ -21,7 +21,13 @@ docker pull ghcr.io/shreyasxv/faultwall:main
 ```bash
 git clone https://github.com/shreyasXV/faultwall
 cd faultwall
-go build -o faultwall .
+go build -o faultwall ./cmd/faultwall
+```
+
+Or with Go (cgo and a C compiler required):
+
+```bash
+go install github.com/shreyasXV/faultwall/cmd/faultwall@latest
 ```
 
 ## 1. Scaffold a policy

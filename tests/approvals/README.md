@@ -6,7 +6,7 @@ Needs a local Postgres on 127.0.0.1:5544 and a scratch DB:
     psql -h 127.0.0.1 -p 5544 -d fw_appr_e2e -c "create table orders(id int primary key, status text, amount int);
       insert into orders select g,'open',g*10 from generate_series(1,10) g;
       create table customers(id int primary key, name text); insert into customers values (1,'a'),(2,'b');"
-    go build -o /tmp/fw-appr-bin/faultwall .
+    go build -o /tmp/fw-appr-bin/faultwall ./cmd/faultwall
     T=8 tests/approvals/run.sh            # proxy :5547, API :18099, rule: UPDATE/DELETE on orders
 
 | script | driver | covers |

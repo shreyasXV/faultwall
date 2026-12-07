@@ -44,7 +44,7 @@ echo "git $(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null)"
 
 echo "== build"
 mkdir -p "$(dirname "$BIN")"
-( cd "$ROOT" && go build -o "$BIN" . ) || { echo "build failed"; exit 1; }
+( cd "$ROOT" && go build -o "$BIN" ./cmd/faultwall ) || { echo "build failed"; exit 1; }
 echo "server: $(P -d postgres -Atc 'select version()')"
 
 echo "== fixture"

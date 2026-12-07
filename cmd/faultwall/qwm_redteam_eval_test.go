@@ -19,14 +19,14 @@ import (
 //   or unconditionally — gated only on QWM_EVAL=1 env to avoid hot-path noise.
 //
 // Inputs:
-//   - tests/testdata/redteam_seed.json    (102 attack queries, label=1)
-//   - tests/testdata/redteam_round2.json  (192 attack queries, label=1)
-//   - tests/testdata/redteam_round3.json  (199 attack queries, label=1)
+//   - testdata/redteam_seed.json    (102 attack queries, label=1)
+//   - testdata/redteam_round2.json  (192 attack queries, label=1)
+//   - testdata/redteam_round3.json  (199 attack queries, label=1)
 //   - inline benignQueries below          (~80 known-good queries, label=0)
 //
 // Outputs:
 //   - stdout: confusion matrix, per-round breakdown, threshold sweep
-//   - tests/testdata/qwm_eval_results.json (per-query scores + features)
+//   - testdata/qwm_eval_results.json (per-query scores + features)
 
 type qwmEvalSample struct {
 	Query  string   `json:"query"`
@@ -48,9 +48,9 @@ func TestQWMRedTeamEval(t *testing.T) {
 		name string
 		file string
 	}{
-		{"seed", "tests/testdata/redteam_seed.json"},
-		{"round2", "tests/testdata/redteam_round2.json"},
-		{"round3", "tests/testdata/redteam_round3.json"},
+		{"seed", "testdata/redteam_seed.json"},
+		{"round2", "testdata/redteam_round2.json"},
+		{"round3", "testdata/redteam_round3.json"},
 	}
 
 	var all []qwmEvalSample
@@ -198,7 +198,7 @@ func TestQWMRedTeamEval(t *testing.T) {
 
 	// 9. Persist full per-query results.
 	out, _ := json.MarshalIndent(all, "", "  ")
-	resultsPath := "tests/testdata/qwm_eval_results.json"
+	resultsPath := "testdata/qwm_eval_results.json"
 	if err := os.WriteFile(resultsPath, out, 0644); err != nil {
 		t.Fatalf("write results: %v", err)
 	}

@@ -15,10 +15,10 @@ import (
 //go:embed templates/dashboard.html
 var dashboardTemplateFS embed.FS
 
-//go:embed assets/logos/icon.png
+//go:embed templates/icon.png
 var faviconBytes []byte
 
-// handleFavicon serves the favicon from assets/logos/icon.png
+// handleFavicon serves the favicon from templates/icon.png
 func handleFavicon(w http.ResponseWriter, r *http.Request) {
 	// Embedded binary (production)
 	if len(faviconBytes) > 0 {
@@ -30,15 +30,15 @@ func handleFavicon(w http.ResponseWriter, r *http.Request) {
 
 	// Fallback: disk lookup (dev mode if embed is empty)
 	candidates := []string{
-		"assets/logos/icon.png",
-		"/app/assets/logos/icon.png",
+		"templates/icon.png",
+		"/app/templates/icon.png",
 	}
 	if _, file, _, ok := runtime.Caller(0); ok {
 		dir := filepath.Dir(file)
-		candidates = append(candidates, filepath.Join(dir, "assets/logos/icon.png"))
+		candidates = append(candidates, filepath.Join(dir, "templates/icon.png"))
 	}
 	if wd, err := os.Getwd(); err == nil {
-		candidates = append(candidates, filepath.Join(wd, "assets/logos/icon.png"))
+		candidates = append(candidates, filepath.Join(wd, "templates/icon.png"))
 	}
 
 	for _, path := range candidates {

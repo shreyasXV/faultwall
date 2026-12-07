@@ -86,5 +86,5 @@ statement stays on your own proxy.
 
 ## Tests
 
-- Unit: `go test -run 'Hold|Gate|RewriteUpstream' .`
+- Unit: `go test -run 'Hold|Gate|RewriteUpstream' ./cmd/faultwall`
 - E2E matrix (psql, psycopg3, pgx, asyncpg): see `tests/approvals/README.md`.
