@@ -279,7 +279,7 @@ docker pull ghcr.io/shreyasxv/faultwall:latest
 
 ### Step 2: Write your policy
 
-Create `policies.yaml`:
+Create `policies.yaml` (or copy the fuller reference in [examples/policies.yaml](examples/policies.yaml)):
 
 ```yaml
 default_policy: deny

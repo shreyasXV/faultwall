@@ -1,5 +1,5 @@
 -- ============================================================
--- SchemaGhost Real-World Test Scenarios
+-- FaultWall load simulator: multi-tenant test databases
 -- ============================================================
 -- Tests THREE isolation patterns with realistic data volumes
 -- ============================================================

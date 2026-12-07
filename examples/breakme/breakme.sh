@@ -4,12 +4,13 @@
 # Starts Postgres + FaultWall proxy + seeds fake-PII DB.
 # Tester connects via port 5433 (proxy), NOT 5432 (direct).
 #
-# Reset between testers:  ./dev/breakme.sh reset
-# Teardown:              ./dev/breakme.sh down
+# Reset between testers:  ./examples/breakme/breakme.sh reset
+# Teardown:              ./examples/breakme/breakme.sh down
 
 set -euo pipefail
 
-REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO="$(cd "$HERE/../.." && pwd)"
 cd "$REPO"
 
 # Colors
@@ -19,7 +20,7 @@ banner() {
   echo -e "${CYAN}${BOLD}"
   echo "╔════════════════════════════════════════════════════════════════╗"
   echo "║                  🧱  FAULTWALL  BREAK-ME  🔨                   ║"
-  echo "║              Break My AI · Novita · SF · Apr 24                ║"
+  echo "║                  Break My AI · live red team                   ║"
   echo "╚════════════════════════════════════════════════════════════════╝"
   echo -e "${NC}"
 }
@@ -35,7 +36,7 @@ case "$cmd" in
 
   reset)
     echo -e "${CYAN}Resetting seed data...${NC}"
-    docker compose exec -T postgres psql -U ghost -d faultwall_demo < dev/breakme-seed.sql
+    docker compose exec -T postgres psql -U ghost -d faultwall_demo < "$HERE/breakme-seed.sql"
     echo -e "${GREEN}✓ Reset complete. Fresh fake-PII DB.${NC}"
     exit 0
     ;;
@@ -55,7 +56,7 @@ case "$cmd" in
     done
 
     echo -e "${CYAN}[3/4]${NC} Seeding fake-PII data..."
-    docker compose exec -T postgres psql -U ghost -d faultwall_demo < dev/breakme-seed.sql
+    docker compose exec -T postgres psql -U ghost -d faultwall_demo < "$HERE/breakme-seed.sql"
 
     echo -e "${CYAN}[4/4]${NC} Waiting for FaultWall proxy..."
     sleep 2
@@ -71,18 +72,18 @@ case "$cmd" in
     echo
     echo -e "${BOLD}Dashboard:${NC}  ${CYAN}http://localhost:8080${NC}"
     echo -e "${BOLD}Live log:${NC}   docker compose logs -f faultwall-proxy"
-    echo -e "${BOLD}Reset DB:${NC}   ./dev/breakme.sh reset"
-    echo -e "${BOLD}Tear down:${NC}  ./dev/breakme.sh down"
+    echo -e "${BOLD}Reset DB:${NC}   ./examples/breakme/breakme.sh reset"
+    echo -e "${BOLD}Tear down:${NC}  ./examples/breakme/breakme.sh down"
     echo
     echo -e "${BOLD}Pro tip:${NC} open 3 terminals:"
     echo -e "  ${CYAN}1)${NC} tester's psql     ${CYAN}2)${NC} \`docker compose logs -f faultwall-proxy\`     ${CYAN}3)${NC} dashboard in browser"
     echo
-    echo -e "${RED}${BOLD}Give testers INJECTIONS.md and watch the wall work.${NC}"
+    echo -e "${RED}${BOLD}Give testers examples/breakme/INJECTIONS.md and watch the wall work.${NC}"
     echo
     ;;
 
   *)
-    echo "Usage: ./dev/breakme.sh [up|reset|down]"
+    echo "Usage: ./examples/breakme/breakme.sh [up|reset|down]"
     exit 1
     ;;
 esac

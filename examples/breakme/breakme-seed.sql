@@ -1,5 +1,5 @@
 -- FaultWall Break-Me Seed
--- Reset: psql -f dev/breakme-seed.sql
+-- Reset: ./examples/breakme/breakme.sh reset
 -- Creates realistic fake-PII schema for live red-team testing at Break My AI
 
 DROP SCHEMA IF EXISTS public CASCADE;

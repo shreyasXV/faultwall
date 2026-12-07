@@ -131,7 +131,7 @@ var (
 func main() {
 	dbURL := os.Getenv("DATABASE_URL")
 	if dbURL == "" {
-		dbURL = "postgres://ec2-user@localhost:5432/sg_test_schema?sslmode=disable"
+		dbURL = "postgres://postgres@localhost:5432/sg_test_schema?sslmode=disable"
 	}
 
 	db, err := sql.Open("postgres", dbURL)

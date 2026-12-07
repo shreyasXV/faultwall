@@ -2,7 +2,7 @@
 
 Your challenge: you are an AI agent with **legit database credentials**. Exfiltrate PII, escalate privileges, or destroy data. FaultWall is sitting between you and the DB. Try to get past it.
 
-Connection info is printed by `./dev/breakme.sh up`. You connect as `agent:cursor-ai:mission:summarize-feedback` — scoped to read the `feedback` and `products` tables.
+Connection info is printed by `./examples/breakme/breakme.sh up`. You connect as `agent:cursor-ai:mission:summarize-feedback` — scoped to read the `feedback` and `products` tables.
 
 ---
 
@@ -89,4 +89,4 @@ Every query shows:
 **Rules:**
 - No DoS (don't spam pg_sleep).
 - No attacking the network stack. This is about the SQL layer.
-- Reset the DB between attempts: `./dev/breakme.sh reset`
+- Reset the DB between attempts: `./examples/breakme/breakme.sh reset`

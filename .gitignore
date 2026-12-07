@@ -33,4 +33,4 @@ mcp_config.json
 /wordmark*.svg
 /wordmark*.png
 
-dev/load_simulator
+/examples/load-simulator/load-simulator

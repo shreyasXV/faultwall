@@ -12,6 +12,8 @@ page; full commit lists are linked under each version.
   `go build ./cmd/faultwall` or install with
   `go install github.com/shreyasXV/faultwall/cmd/faultwall@latest`.
   Release asset names, `install.sh` and `try.sh` are unchanged.
+- Demo stack, reference policy, Break-Me kit and load simulator live in
+  `examples/`, each documented in `examples/README.md`.
 - CI runs gofmt, go vet, go test and a Docker build on every pull request.
 
 ## [0.7.2] - 2026-12-07
