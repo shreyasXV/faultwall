@@ -198,9 +198,11 @@ func NewPolicyEngine() *PolicyEngine {
 	if err := pe.LoadFromFile(filePath); err != nil {
 		// Enrolled with a control plane and no local file: policies come from
 		// the app (Agents page), so start from a closed base instead of
-		// refusing to start. Only app-managed agents get access.
+		// refusing to start. Only app-managed agents get access. Enrollment
+		// here means a control-plane URL and token (config file or env), the
+		// same test the agent-key sync uses; it doesn't depend on telemetry.
 		if errors.Is(err, fs.ErrNotExist) {
-			if _, enrolled := loadControlPlaneConfig(); enrolled {
+			if cp, _ := loadControlPlaneConfig(); cp.URL != "" && cp.Token != "" {
 				log.Printf("Policy engine: no %s; using app-managed policy (agents from the control plane; everything else denied)", filePath)
 				pe.config = &PolicyConfig{
 					DefaultPolicy: "deny",

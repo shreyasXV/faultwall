@@ -328,6 +328,8 @@ func TestEnrolledProxyStartsWithoutPolicyFile(t *testing.T) {
 	t.Setenv("POLICY_ENFORCEMENT", "enforce")
 	t.Setenv("FAULTWALL_CONTROL_PLANE_URL", "https://cp.example.invalid")
 	t.Setenv("FAULTWALL_CONTROL_PLANE_TOKEN", "fw_test")
+	// Ignore any ~/.faultwall/config.toml on the machine running the tests.
+	t.Setenv("FAULTWALL_CONFIG_FILE", t.TempDir()+"/missing.toml")
 	pe := NewPolicyEngine()
 	if pe.config == nil || pe.config.DefaultPolicy != "deny" || pe.config.Unidentified.Policy != "deny" {
 		t.Fatalf("want closed base policy, got %+v", pe.config)
