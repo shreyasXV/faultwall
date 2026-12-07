@@ -21,3 +21,4 @@ mcp_config.json
 /banner*.svg
 /wordmark*.svg
 /wordmark*.png
+dev/load_simulator
